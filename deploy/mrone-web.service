@@ -1,0 +1,14 @@
+[Unit]
+Description=MR-one Next.js workbench
+After=mrone-api.service
+Wants=mrone-api.service
+
+[Service]
+WorkingDirectory=%h/mrone/current/project/web-app
+ExecStart=%h/mrone/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 MRONE_API_URL=http://127.0.0.1:3101
+Restart=on-failure
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

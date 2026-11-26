@@ -3,6 +3,7 @@
 The sampling equations and RNG ordering follow scripts/v4_convergence/core.py:sample.
 Frames are intermediate noisy states, never simulated progress or saved final images.
 """
+import os
 import threading
 from functools import lru_cache
 
@@ -21,7 +22,7 @@ MODEL_PATHS = {
 }
 # All inference is serialised, including CPU classifier probes and model construction.
 INFERENCE_LOCK = threading.Lock()
-torch.set_num_threads(4)
+torch.set_num_threads(int(os.environ.get("MRONE_TORCH_THREADS", "4")))
 
 
 class EMAEditor(CounterfactualEditor):

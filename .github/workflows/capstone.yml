@@ -1,0 +1,60 @@
+name: Capstone CI/CD
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: web-app
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      MRONE_API_URL: http://127.0.0.1:3101
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.13.1'
+      - run: npm install --global pnpm@10.30.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: python3 -m compileall -q ../api ../src ../deploy
+      - run: bash -n ../deploy/release.sh
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    concurrency:
+      group: capstone-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Activate verified master revision
+        env:
+          CAPSTONE_HOST: ${{ secrets.CAPSTONE_HOST }}
+          CAPSTONE_KNOWN_HOSTS: ${{ secrets.CAPSTONE_KNOWN_HOSTS }}
+          CAPSTONE_SSH_KEY: ${{ secrets.CAPSTONE_SSH_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts"; rmdir "$ssh_dir"' EXIT
+          printf '%s\n' "$CAPSTONE_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$CAPSTONE_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+            "ubuntu@$CAPSTONE_HOST" "$GITHUB_SHA"

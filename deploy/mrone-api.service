@@ -1,0 +1,14 @@
+[Unit]
+Description=MR-one inference API
+
+[Service]
+WorkingDirectory=%h/mrone/current/project
+ExecStart=%h/mrone/current/python/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 3101 --workers 1 --no-access-log
+Environment=MRONE_TORCH_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+TimeoutStopSec=30
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
