@@ -13,9 +13,9 @@
   \node[box] (out) at (59,-26) {Edited slice $\edit$};
   \node[font=\footnotesize] (pair) at (37,-34) {Compare $(\src,\edit)$};
   \node[box,fill=green!8, text width=29mm] (maps) at (17,-46)
-    {Difference, SSIM\\and histograms};
+    {Difference map, SSIM map\\and histograms};
   \node[box,fill=green!8, text width=35mm] (scores) at (59,-46)
-    {Original CNN and held-out\\ResNet-18 label scores};
+    {Original CNN and independent\\ResNet-18 predict the setting};
   \draw[flow] (source) -- (noise);
   \draw[flow] (noise) -- (edit);
   \draw[flow] (request) -- (edit);

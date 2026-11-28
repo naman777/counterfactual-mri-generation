@@ -1,8 +1,7 @@
-% Final paper for the 27 November 2026 mentor feedback.
-% Derived from final-version/mentor-feedback-2026-11-27/paper.tex.
-% Every number comes from evidence/results.tex or a frozen report named in
-% ../mentor-feedback-2026-11-27/REPRODUCIBILITY.md and CLAIMS.md.
-% Single-column review layout taken from final-version/review_layout.tex.
+% Final paper, version 2 (28 November 2026).
+% Made from ../final-paper/paper.tex (version 1, kept unchanged) after the team's
+% highlighted review and the Turnitin report. Numbers come from evidence/results.tex.
+% Single-column review layout from review_layout.tex.
 % Build with: tectonic --keep-logs paper.tex
 \RequirePackage[T1]{fontenc}
 \documentclass[10pt,journal,onecolumn]{IEEEtran}
@@ -16,6 +15,8 @@
 \newcommand{\tedit}{t_{\mathrm{edit}}}
 \newcommand{\csrc}{c_{\mathrm{s}}}
 \newcommand{\ctgt}{c_{\mathrm{t}}}
+% Smaller caption text for figures and tables.
+\newcommand{\capfont}{\fontsize{8}{9.6}\selectfont}
 \newcounter{algorithm}
 \input{evidence/results}
 
@@ -26,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-A conditional diffusion model can take a breast magnetic resonance slice acquired at 1.5\,T and produce a version that is meant to look as if it came from a 3.0\,T scanner. A classifier is often used to decide whether such an edit succeeded. We asked how much that decision depends on which classifier is used. Two frozen assessors scored the same edited slices: the predictor trained alongside the editor, and a ResNet-18 trained on separate patients with orientation and intensity augmentation. The data were precontrast axial T1-weighted images from the Duke Breast Cancer MRI collection. On the original test set, the percentage of edits assigned the requested field strength was \HistoricOriginal{} for the original predictor and \HistoricRobust{} for a training-cohort robust ResNet-18 (slice-weighted, 95\% clustered bootstrap intervals). We repeated the comparison on 300 slices from 60 Duke patients that the project had not used before. There the hit percentages were \FreshOriginal{} for the original predictor and \FreshHeldout{} for the held-out ResNet-18, a paired gap of \FreshGap{} percentage points (patient-bootstrap intervals). The assessor also changed the comparison with histogram matching: diffusion's advantage was \MethodInteraction{} points larger under the original predictor. Same-noise replays showed that the held-out ResNet-18 still responded to the requested field strength. A classifier hit therefore needs a named assessor and matched controls before it is read as evidence of the requested acquisition. Lesion preservation and physical acquisition fidelity remain untested. The code is available at \url{https://github.com/naman777/counterfactual-mri-generation}.
+Breast MRI scans look different on different scanners. We used a conditional diffusion model to change the scanner setting of a breast MRI slice, for example to make a 1.5\,T slice look as if it had been taken at 3.0\,T. A common way to check such an edit is to ask a classifier which setting it sees. We tested how much the answer depends on the classifier. Two fixed classifiers looked at the same edited slices. The first is the CNN trained together with the editor. The second is a ResNet-18 trained on other patients, which we call the independent ResNet-18. All images are T1-weighted breast MRI slices from the Duke Breast Cancer MRI collection, taken before contrast injection. On the original test set, the original CNN said that 94.0\% of edits [85.1, 100.0] had reached the requested field strength. A ResNet-18 trained on the editor's own training patients agreed for only 7.0\% [1.0, 15.0]. We repeated the test on 300 slices from 60 Duke patients that the project had never used. The original CNN accepted 95.0\% of the edits [92.3, 97.7] and the independent ResNet-18 accepted 23.0\% [16.7, 29.7], a gap of \FreshGap{} percentage points. The choice of classifier also decided whether diffusion looked much better than simple histogram matching. Brackets give 95\% bootstrap intervals. The independent ResNet-18 still found more of the requested field strength in real edits than in control runs that used the same noise without the request. A classifier's verdict on an edited image should therefore always name the classifier and be shown next to such controls. We did not test whether the edits keep lesions intact or whether they look like real scans from the requested scanner. The code is available at \url{https://github.com/naman777/counterfactual-mri-generation}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -34,100 +35,101 @@ Breast magnetic resonance imaging, conditional diffusion, counterfactual image e
 \end{IEEEkeywords}
 
 \section{Introduction}\label{sec:intro}
-Breast MRI models are trained on images from particular scanners and protocols, and their behaviour can change when the scanner changes. Pixel data in breast MRI carry enough information to predict the manufacturer, field strength and other acquisition settings~\cite{konz2024}, so a model may learn these cues along with anatomy. One way to study that dependence is to take an existing slice and ask for the same anatomy under a different setting. If a 1.5\,T slice could be edited into a plausible 3.0\,T slice while the manufacturer and echo time stay fixed, the pair would show which image properties a model reacts to. Such edits could also supply augmentation for under-represented scanners~\cite{morao2026}.
+A model trained on breast MRI from one kind of scanner often works less well on images from another. The manufacturer, the magnetic field strength and other settings all leave marks in the image, and these marks are strong enough that a network can guess the settings from the pixels alone~\cite{konz2024}. A model may therefore learn scanner details along with anatomy. One way to study this is to take a real slice and ask what the same breast would look like on a different scanner. If we could turn a 1.5\,T slice into a believable 3.0\,T slice, keeping the manufacturer and echo time the same, we could see which image changes a model reacts to. Such edits could also add training images for scanners that have few of them~\cite{morao2026}.
 
-The difficulty is checking an edit. The direct reference would be a scan of the same breast on the requested scanner, and retrospective collections such as Duke~\cite{saha2018,duke2021} do not contain those pairs. Projects therefore fall back on indirect checks. A classifier trained on real images can report which setting an edit resembles, but it may rely on shortcuts such as overall intensity or image orientation. A comparison with the source, through difference maps or structural similarity~\cite{wang2004}, shows where pixels changed without showing what a real target scan would look like.
+The hard part is knowing whether an edit is right. The best check would be a second scan of the same breast on the requested scanner, but collections such as Duke~\cite{saha2018,duke2021} do not have these pairs. Researchers fall back on two indirect checks. The first is a classifier trained on real images, which says which setting an edited image looks like. It may, however, rely on simple cues such as overall brightness or the way the image is oriented. The second is to compare the edit with the original slice, using difference maps or structural similarity (SSIM)~\cite{wang2004}. This shows which pixels changed but not what a real scan at the new setting would look like.
 
-Earlier work has approached scanner differences in two ways. Harmonisation methods map images towards a common or specified domain, using segmentation features~\cite{ren2021}, latent diffusion~\cite{wu2025} or disentangled anatomy and scanner representations~\cite{caldera2026}. Travelling-heads resources scan the same volunteers on several scanners and give a direct measurement~\cite{warrington2025}, though only for brain MRI. Acquisition-conditioned diffusion lets a user request a setting for an individual breast slice and judge the result with a classifier~\cite{morao2026}. What these studies do not test is whether a second, independently trained classifier would reach the same verdict on the same edited images. When no matched scan exists, the classifier is the main evidence, so its choice matters.
+Earlier work has dealt with scanner differences in two main ways. Harmonisation methods move images from different scanners towards a common look. They have used segmentation features~\cite{ren2021}, latent diffusion~\cite{wu2025} and models that keep anatomy apart from scanner effects~\cite{caldera2026}. Another approach scans the same volunteers on several scanners and measures the differences directly~\cite{warrington2025}, but such data exist only for brain MRI. Mor\~ao \emph{et al.} went a step further for breast MRI: a diffusion model takes the scanner settings as input, so a user can request a new setting for one slice, and a classifier then judges the result~\cite{morao2026}. None of these studies asks whether a second classifier, trained separately, would give the same verdict on the same edited images. Without paired scans the classifier is the main evidence, so this question matters.
 
-We adopt the acquisition-conditioned editor of Mor\~ao \emph{et al.}~\cite{morao2026}. A conditional denoising diffusion model~\cite{ho2020} receives a partially noised source slice~\cite{meng2022} and denoises it under the requested manufacturer or field strength with classifier-free guidance~\cite{ho2021}. We then score each edit with two frozen assessors and compare their verdicts slice by slice. Our contributions are:
+In this paper we use the editing approach of Mor\~ao \emph{et al.}~\cite{morao2026}. A diffusion model~\cite{ho2020} receives a slice with some noise added~\cite{meng2022} and removes the noise while being told the requested manufacturer or field strength. Classifier free guidance~\cite{ho2021} makes the request stronger. We then give every edited slice to two fixed classifiers and compare their answers slice by slice. Our main contributions are:
 \begin{itemize}
-\item a paired comparison of the original predictor and a held-out orientation-robust ResNet-18 on identical field-strength edits, first on the original test set and then on 60 previously unused Duke patients;
-\item a same-input comparison of diffusion with histogram matching, identity, Gaussian noise and same-noise replays, scored by both assessors;
-\item image panels and source-similarity measures for edits on which the two assessors disagree, together with a secondary manufacturer evaluation.
+\item a side by side comparison of two classifiers on the same field strength edits, first on the original Duke test set and then on 60 Duke patients the project had never used;
+\item a comparison of diffusion with histogram matching, the unedited slice, Gaussian noise and two control runs, all on the same input slices and judged by both classifiers;
+\item image panels and similarity measures for edits on which the two classifiers disagree, plus a second experiment on manufacturer edits.
 \end{itemize}
 
-Section~\ref{sec:related} places the work among harmonisation and editing studies. Section~\ref{sec:method} describes the editor and the assessors, and Section~\ref{sec:experiments} the cohorts, settings and comparisons. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} interprets them, and Sections~\ref{sec:limitations} and~\ref{sec:conclusion} give the limitations, conclusion and future work.
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:method} describes the editor and the two classifiers, and Section~\ref{sec:experiments} the data, settings and comparisons. Section~\ref{sec:results} gives the results and Section~\ref{sec:discussion} discusses them. Section~\ref{sec:limitations} lists the limitations, and Section~\ref{sec:conclusion} concludes and suggests future work.
 
 \section{Related Work}\label{sec:related}
-Table~\ref{tab:related} lists the published studies that shaped this work and what each contributes to it.
+Table~\ref{tab:related} lists the published studies this work builds on and what each one adds.
 
 \begin{table*}[!t]
-\caption{Published studies used in this work, grouped by the question each one informs}
+\caption{\capfont Published studies used in this work}
 \label{tab:related}
 \centering\footnotesize
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}>{\raggedright}p{.17\textwidth}c>{\raggedright}p{.16\textwidth}>{\raggedright\arraybackslash}p{.50\textwidth}@{}}
 \toprule
-Study & Year & Data & Contribution and relation to this work\\
+Study & Year & Data & What it contributes to this work\\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Scanner differences and harmonisation}}\\
-Ren \emph{et al.}~\cite{ren2021} & 2021 & Brain MRI & Segmentation-renormalised feature modulation keeps anatomical layout during unpaired harmonisation.\\
-Wu \emph{et al.}~\cite{wu2025} & 2025 & Multi-site brain MRI & Latent diffusion maps images to a common domain and then to a target site's style.\\
-Caldera \emph{et al.}~\cite{caldera2026} & 2026 & Volumetric brain MRI & An SSIM-guided loss separates anatomy from scanner and site effects.\\
-Warrington \emph{et al.}~\cite{warrington2025} & 2025 & Brain MRI, travelling heads & Repeated scans of the same volunteers across scanners measure scanner effects directly; Duke has no such pairs.\\
+\multicolumn{4}{@{}l}{\emph{Reducing scanner differences}}\\
+Ren \emph{et al.}~\cite{ren2021} & 2021 & Brain MRI & Uses segmentation features so that anatomy stays in place when images are harmonised.\\
+Wu \emph{et al.}~\cite{wu2025} & 2025 & Brain MRI from several sites & Uses latent diffusion to bring images to a shared look and then to the style of a chosen site.\\
+Caldera \emph{et al.}~\cite{caldera2026} & 2026 & 3D brain MRI & Separates anatomy from scanner and site effects with a loss based on structural similarity.\\
+Warrington \emph{et al.}~\cite{warrington2025} & 2025 & Brain MRI of the same volunteers on many scanners & Measures scanner effects directly from repeated scans. Duke has no such pairs.\\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Generative editing}}\\
-Ho \emph{et al.}~\cite{ho2020} & 2020 & Natural images & Denoising diffusion learns to reverse Gaussian corruption; our editor uses this model class.\\
-Meng \emph{et al.}~\cite{meng2022} & 2022 & Natural images & SDEdit starts the reverse process from a partially noised input, which keeps the source layout.\\
-Ho and Salimans~\cite{ho2021} & 2021 & Natural images & Classifier-free guidance mixes conditional and null estimates from one model; we use it to strengthen the request.\\
-Mor\~ao \emph{et al.}~\cite{morao2026} & 2026 & Breast MRI & Acquisition-conditioned diffusion simulates new scanner settings for augmentation. We adopt this editor and study how it is assessed.\\
+\multicolumn{4}{@{}l}{\emph{Editing images with diffusion}}\\
+Ho \emph{et al.}~\cite{ho2020} & 2020 & Natural images & Diffusion models learn to remove added noise step by step. Our editor is such a model.\\
+Meng \emph{et al.}~\cite{meng2022} & 2022 & Natural images & SDEdit starts from a partly noised image, so the result keeps the layout of the input.\\
+Ho and Salimans~\cite{ho2021} & 2021 & Natural images & Classifier free guidance mixes two noise estimates from one model to strengthen a request.\\
+Mor\~ao \emph{et al.}~\cite{morao2026} & 2026 & Breast MRI & A diffusion model takes scanner settings as input and creates new versions of a scan for training. We use this editor and study how its edits are judged.\\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Breast MRI acquisition evidence}}\\
-Saha \emph{et al.}~\cite{saha2018,duke2021} & 2018, 2021 & Duke breast DCE-MRI & The public collection used here, with mixed manufacturers and field strengths.\\
-Konz and Mazurowski~\cite{konz2024} & 2024 & Duke breast MRI & Acquisition parameters can be predicted from pixels, which makes a classifier a possible judge of an edit.\\
-Wang \emph{et al.}~\cite{wang2004} & 2004 & General images & Structural similarity compares luminance, contrast and structure; we use it to compare an edit with its source.\\
+\multicolumn{4}{@{}l}{\emph{Breast MRI data and checks}}\\
+Saha \emph{et al.}~\cite{saha2018,duke2021} & 2018, 2021 & Duke breast MRI & The public collection we use, with two manufacturers and two field strengths.\\
+Konz and Mazurowski~\cite{konz2024} & 2024 & Duke breast MRI & Shows that scanner settings can be predicted from the pixels, so a classifier can judge an edit.\\
+Wang \emph{et al.}~\cite{wang2004} & 2004 & General images & SSIM compares brightness, contrast and structure. We use it to compare an edit with its original slice.\\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{Harmonisation of Scanner Differences}
-Harmonisation tries to remove scanner differences while keeping anatomy. Ren \emph{et al.} used segmentation features to hold the anatomical layout in place during unpaired harmonisation~\cite{ren2021}. Wu \emph{et al.} first mapped multi-site brain MRI into a shared latent domain and then adapted it to the style of a chosen site~\cite{wu2025}. Caldera \emph{et al.} separated anatomical content from scanner and site effects in volumetric brain MRI with an SSIM-guided loss~\cite{caldera2026}. All three are evaluated on brain MRI. They inform our choice of comparisons, but their results do not transfer to breast slices or to single-setting edits. Warrington \emph{et al.} took the direct route and scanned the same volunteers on several scanners~\cite{warrington2025}. Paired data of that kind is the reference our setting lacks.
+\subsection{Reducing Scanner Differences}
+Harmonisation tries to remove scanner differences while keeping the anatomy. Ren \emph{et al.} used segmentation features to hold anatomical structures in place~\cite{ren2021}. Wu \emph{et al.} first mapped brain MRI from several sites to a shared latent space and then gave it the style of one chosen site~\cite{wu2025}. Caldera \emph{et al.} separated anatomy from scanner and site effects in 3D brain MRI, using a loss based on structural similarity~\cite{caldera2026}. All three studies work on brain MRI. They helped us choose our comparisons, but their results do not carry over to breast slices or to edits that change one setting. Warrington \emph{et al.} scanned the same volunteers on several scanners~\cite{warrington2025}. Paired data of this kind is exactly what our setting lacks.
 
-\subsection{Acquisition-Conditioned Editing}
-Denoising diffusion models learn to reverse a gradual Gaussian corruption~\cite{ho2020}. SDEdit starts that reverse process from a partially noised image, so the output keeps the coarse layout of its input~\cite{meng2022}. Classifier-free guidance combines a conditional and an unconditional estimate from the same network to strengthen the effect of the condition~\cite{ho2021}. Mor\~ao \emph{et al.} put these pieces together for breast MRI and conditioned the model on acquisition parameters, so that a slice can be re-rendered under another manufacturer or field strength for augmentation~\cite{morao2026}. We use the same approach on a smaller model and ask how its edits should be judged.
+\subsection{Editing Images with Diffusion}
+A diffusion model learns to undo noise that has been added to an image a little at a time~\cite{ho2020}. A method called SDEdit starts this process from an image with only some noise added, so the output keeps the rough layout of the input~\cite{meng2022}. Classifier free guidance runs the same network with and without the request and mixes the two outputs, which makes the request stronger~\cite{ho2021}. Mor\~ao \emph{et al.} combined these ideas for breast MRI. Their model takes the scanner settings as input, so a slice can be redrawn as if it came from another manufacturer or field strength~\cite{morao2026}. We use the same idea with a smaller model and focus on how its edits should be checked.
 
-\subsection{Evidence that an Edit Worked}
-Konz and Mazurowski showed that breast MR pixels predict scanner and protocol metadata~\cite{konz2024}. A classifier trained on that signal is a natural judge of whether an edit reached its target, and it is how the edit hit rate in this work is defined. Its verdict, however, depends on the cues it has learned. We keep the edited images fixed and change only the assessor, so any difference in hit rate comes from the assessor. Image differences and SSIM~\cite{wang2004} describe how far each edit moved from its source.
+\subsection{Checking Whether an Edit Worked}
+Konz and Mazurowski showed that breast MRI pixels reveal the scanner and protocol settings~\cite{konz2024}. A classifier trained on that signal is a natural judge of whether an edit reached its target, and our measure of success, the hit rate, is based on it. The verdict, however, depends on what the classifier has learned. In our study the edited images stay the same and only the classifier changes, so any difference in hit rate comes from the classifier. Difference maps and SSIM~\cite{wang2004} show how far each edit moved from its original slice.
 
 \section{Method}\label{sec:method}
-\subsection{From Source Slice to Target Condition}
-An edit starts with a normalised slice $\src$ and its acquisition tuple $\csrc=(m,f,\tau)$, where $m$ is the manufacturer, $f$ the field strength and $\tau$ the normalised echo time. The target tuple $\ctgt$ changes one entry of $\csrc$: the manufacturer swaps between GE and Siemens, or the field strength swaps between 1.5 and 3.0\,T. Echo time always keeps its source value. Figure~\ref{fig:pipeline} follows a slice through the editor to the two assessors and the image comparisons.
+\subsection{What an Edit Changes}
+An edit starts from a slice $\src$, scaled to $[0,1]$, and its settings $\csrc=(m,f,\tau)$: the manufacturer $m$, the field strength $f$ and the echo time $\tau$, scaled to $[0,1]$. The requested settings $\ctgt$ change one of these. The manufacturer switches between GE and Siemens, or the field strength switches between 1.5 and 3.0\,T. The echo time always keeps its original value. Figure~\ref{fig:pipeline} shows the path from the original slice to the edited slice and to the checks applied to it.
 
 \begin{figure}[!t]
   \centering
   \input{figures/pipeline}
-  \caption{Editing and assessment pipeline. The source slice is noised to step $\tedit$ and denoised under the requested setting. The edited slice is compared with its source through difference, SSIM and histogram maps, and both frozen assessors classify the same edit.}
+  \caption{\capfont Overview. Noise is added to the slice, and the model removes it under the requested setting. The edit is compared with the original slice, and both classifiers predict its setting.}
   \label{fig:pipeline}
 \end{figure}
 
-\subsection{Conditional Diffusion Editor}
-The slice is rescaled to $u_{\mathrm{clean}}=2\src-1$. The forward process in~\eqref{eq:forward} mixes it with Gaussian noise $\epsilon\sim\mathcal N(0,I)$ according to a zero-based DDPM schedule~\cite{ho2020}:
+\subsection{The Diffusion Editor}
+The slice is first rescaled to $u_{\mathrm{clean}}=2\src-1$. Equation~\eqref{eq:forward} adds Gaussian noise $\epsilon\sim\mathcal N(0,I)$ to it, following the standard DDPM schedule~\cite{ho2020}:
 \begin{equation}
   u_t=\sqrt{\bar\alpha_t}\,u_{\mathrm{clean}}
     +\sqrt{1-\bar\alpha_t}\,\epsilon,\quad
   \bar\alpha_t=\prod_{j=0}^{t}(1-\beta_j).
   \label{eq:forward}
 \end{equation}
+Here $t$ is the step and $\beta_j$ sets how much noise each step adds.
 
-Manufacturer and field strength each have a learned embedding table, and a small multilayer perceptron (MLP) maps the normalised echo time to a vector of the same size. The three vectors are concatenated and projected to the acquisition embedding $c$. A sinusoidal encoding followed by a second MLP gives the timestep embedding $e_t$. Every residual block of the U-Net projects $[e_t;c]$ and adds it to its feature map at each spatial position. The decoder concatenates the matching encoder features as it upsamples and returns a one-channel noise estimate on the input grid. Figure~\ref{fig:unet} shows the embedding sizes, feature resolutions and skip connections.
+The model turns the settings into one vector. Manufacturer and field strength each have a learned lookup table, and a small multilayer perceptron (MLP) turns the echo time into a vector of the same size. The three vectors are joined and projected to the settings vector $c$. A sine and cosine encoding of the step, followed by a second MLP, gives the step vector $e_t$. Inside the U-Net, every residual block adds a projection of $[e_t;c]$ to its features. As the decoder increases the image size, it joins in the features of the matching encoder level. The output is a noise estimate with the same size as the input. Figure~\ref{fig:unet} shows the sizes of these parts.
 
 \begin{figure}[!t]
   \centering
   \input{figures/conditional_unet}
-  \caption{Conditional U-Net used as the noise estimator. Top: the acquisition and timestep encoders produce $c$ and $e_t$, whose joint projection enters every residual block. Bottom: three encoder levels from $128^2$ to $32^2$, the bottleneck and the decoder; dashed arrows are skip connections.}
+  \caption{\capfont The U-Net that predicts the noise. Top: the settings and the step become the vectors $c$ and $e_t$, which enter every residual block. Bottom: the encoder, bottleneck and decoder; dashed arrows are skip connections.}
   \label{fig:unet}
 \end{figure}
 
-During training the conditioner replaces $c$ with a learned null embedding $\varnothing$ for a fixed share of examples. Both cases are trained with the noise-regression objective in~\eqref{eq:loss}, where $c'$ is either the acquisition embedding or the null embedding:
+During training the model sometimes receives a learned empty settings vector $\varnothing$ in place of $c$, so it also learns to work without a request. In both cases it is trained to predict the added noise, using the loss in~\eqref{eq:loss}, where $c'$ is either $c$ or $\varnothing$:
 \begin{equation}
   \mathcal L(\theta)=
     \mathbb E\bigl[\|\epsilon-\epsilon_\theta(u_t,t,c')\|_2^2\bigr].
   \label{eq:loss}
 \end{equation}
 
-\subsection{Reverse Diffusion Edit}
-An edit starts at step $\tedit$ by noising the source with~\eqref{eq:forward}. At every reverse step the network is evaluated twice, once with the null embedding and once with the requested condition $\ctgt$, and the two estimates are combined as in~\eqref{eq:guidance} with guidance scale $w$:
+\subsection{Making an Edit}
+To edit a slice we add noise up to step $\tedit$ with~\eqref{eq:forward}. We then remove the noise one step at a time. At each step the network runs twice, once with the empty vector and once with the requested settings $\ctgt$, and~\eqref{eq:guidance} mixes the two noise estimates with a guidance scale $w$:
 \begin{equation}
   \begin{split}
   \tilde\epsilon_t &= \epsilon_\theta(u_t,t,\varnothing)
@@ -136,178 +138,159 @@ An edit starts at step $\tedit$ by noising the source with~\eqref{eq:forward}. A
   \end{split}
   \label{eq:guidance}
 \end{equation}
-The DDPM update then adds noise with variance $\beta_t$ for $t>0$ and takes the mean at the last step. A small $\tedit$ keeps more of the source, and a larger $w$ pushes harder towards the request. Algorithm~\ref{alg:edit} lists the full loop together with the evidence returned for each edit.
+Each DDPM step adds a little fresh noise with variance $\beta_t$, except the last one. A smaller $\tedit$ keeps more of the original slice, and a larger $w$ pushes harder towards the request. Algorithm~\ref{alg:edit} lists all the steps.
 
 \input{editing_algorithm}
 
-\subsection{Acquisition Assessors and Image Evidence}
-The original predictor is a four-block CNN trained on the editor's training split, with classification heads for manufacturer and field strength and a regression head for normalised echo time. The held-out orientation-robust ResNet-18 (seed~0) was trained on 64 Duke patients who were not used by the editor. Its training augmentation includes vertical and horizontal flips, shifts, contrast and gamma changes, and noise. The flips were added because image orientation co-varies with manufacturer in the Duke headers. Both models score the edits in their native frame with frozen weights. The training-cohort robust ResNet-18 quoted for the historical test set is a separate checkpoint trained on the editor's training patients.
+\subsection{The Two Classifiers and the Image Checks}
+The original CNN has four convolution blocks and was trained on the same training patients as the editor. It predicts the manufacturer and the field strength, and estimates the echo time. The independent ResNet-18 (seed 0) was trained on 64 other Duke patients whom the editor never saw. During its training the images were randomly flipped, shifted, and changed in contrast, brightness and noise, so that it would rely less on such simple cues. Both classifiers are kept fixed and judge the edits as they come out of the editor. The training set ResNet-18 that we quote for the original test set is a different network, trained on the editor's training patients.
 
-Three image measures compare each edit with its source. Absolute intensity differences show where pixels changed. Local SSIM compares luminance, contrast and structure in small neighbourhoods~\cite{wang2004}. Intensity histograms show how the distribution over the slice shifted. These measures say how much the image moved. The assessor hit, defined in Section~\ref{sec:outcomes}, says whether the moved image is classified as the requested setting.
+We also compare each edit with its original slice in three ways. A difference map shows where pixel values changed. A local SSIM map compares brightness, contrast and structure in small windows~\cite{wang2004}. Intensity histograms show how the spread of pixel values shifted. These maps tell us how much the image changed. The hit rate, defined in Section~\ref{sec:outcomes}, tells us whether a classifier sees the requested setting in the changed image.
 
 \section{Experimental Setup}\label{sec:experiments}
-\subsection{Dataset and Patient Split}
-Both cohorts come from the Duke Breast Cancer MRI collection and use the precontrast axial 2D spin-echo T1-weighted series~\cite{duke2021,saha2018}. We rescale each slice, clip intensities at the 1st and 99th percentiles, normalise to $[0,1]$ and resize to $128\times128$. Echo time is normalised with the range of the historical cohort. All slices of a patient stay in the same partition.
+\subsection{Data}
+All images come from the Duke Breast Cancer MRI collection~\cite{duke2021,saha2018}. We use the axial T1-weighted series taken before contrast was injected. Each slice is prepared the same way. Pixel values below the 1st percentile or above the 99th are set to those limits, the values are scaled to $[0,1]$, and the slice is resized to $128\times128$ pixels. Echo times are scaled with the range of the original training data. A patient's slices always stay together in one part of the split.
 
-Table~\ref{tab:datasets} gives the size of each partition. The historical cohort of 103 patients trained the editor and the original predictor, and 100 of its test slices were edited. For the fresh cohort we excluded 198 patients who had been used anywhere in the project, kept 60 of the remaining eligible patients with 15 in each manufacturer and field-strength cell, and locked five slices per patient before any image was edited. We also screened ACRIN 6698 as an external cohort. Its released standard T1 and DCE series are 3D gradient-echo acquisitions, unlike the Duke 2D spin-echo series, and its public site codes did not establish which institution acquired the images at both field strengths. No ACRIN images were evaluated.
+Table~\ref{tab:datasets} gives the size of each part. The original cohort of 103 patients was used to train the editor and the original CNN, and 100 slices from its test set were edited. For the second evaluation we left out the 198 patients that had been used anywhere in the project. From the remaining patients we chose 60, with 15 for each combination of manufacturer and field strength, and fixed five slices per patient before editing any image.
 
 \begin{table}[!t]
-\caption{Patients and slices in each Duke partition; only the last two rows were edited}
+\caption{\capfont Patients and slices from the Duke collection. Only the last two rows were edited.}
 \label{tab:datasets}
 \centering\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Cohort or partition & Patients & Slices\\
+Group & Patients & Slices\\
 \midrule
-Historical training & 72 & 4,434\\
-Historical validation & 15 & 987\\
-Historical test & 16 & 934\\
-\quad Historical test subset edited & 16 & 100\\
-Fresh same-site evaluation & 60 & 300\\
+Original training set & 72 & 4,434\\
+Original validation set & 15 & 987\\
+Original test set & 16 & 934\\
+\quad Edited slices from the test set & 16 & 100\\
+New patients, never used before & 60 & 300\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Hyperparameters and Matched Comparisons}
-Table~\ref{tab:settings} lists the training and inference settings of the editor and both primary assessors. The historical evaluation drew its 100 test slices with seed 42 and at most ten slices per patient. On the fresh cohort the sampling seed of each slice is 42 plus its locked position. Every method and control in a comparison receives the same source slice, the same requested label, the same preprocessing and the same assessors.
+\subsection{Settings and Comparisons}
+Table~\ref{tab:settings} gives the training and editing settings of the editor and the two classifiers. For the original test set, the 100 edited slices were drawn at random with seed 42, with no more than ten from any one patient. For the new patients, each slice was edited with the random seed 42 plus its position in the fixed list. Every method in a comparison works on the same slices, gets the same request and is judged by the same classifiers.
 
-Histogram matching maps each source to one frozen reference histogram per target field strength, taken from the historical training set. Identity returns the source unchanged and shows how often the assessor already gives the opposite label. Gaussian noise adds an untargeted intensity perturbation. The two replays reuse the edit's starting step and random draws. Source-label replay keeps the source tuple with the same guidance scale, and unconditional replay sets $w=0$. Both replays are scored against the label requested for the target edit, so they show how many hits the noise-and-denoise process produces without the request. The manufacturer evaluation compares target edits with source-label replays on the same fresh sources.
+Besides diffusion we used five simple alternatives. Histogram matching changes the pixel values of a slice so that their spread matches a reference histogram of the requested field strength, taken from the original training set. The unedited slice shows how often a classifier already sees the other field strength. Gaussian noise adds random noise without any target. The last two are control runs of the editor. They use the same starting step and the same random noise as the real edit, but no request. One keeps the original settings, and the other gives the model no settings at all ($w=0$). Both are judged against the setting requested for the real edit. They show how many hits come only from adding noise and removing it again. For manufacturer edits we compared the real edit with the control that keeps the original settings.
 
 \begin{table}[!t]
-\caption{Training and inference settings for the diffusion editor and the two primary assessors}
+\caption{\capfont Training and editing settings of the diffusion editor and the two classifiers}
 \label{tab:settings}
 \centering\small
 \begin{tabular}{@{}p{.29\columnwidth}p{.65\columnwidth}@{}}
 \toprule
-Component & Settings\\
+Part & Settings\\
 \midrule
-Diffusion U-Net & Channels 64/128/256, condition and timestep dimensions 128 each, model and condition dropout 0.10\\
-Noise schedule & 1,000 steps, linear $\beta$ from $10^{-4}$ to 0.02, noise prediction\\
-Epoch-10 training & AdamW, batch 4, learning rate $10^{-4}$, weight decay $10^{-5}$, gradient clip 1.0, mixed precision\\
+Diffusion U-Net & 64, 128 and 256 channels; settings and step vectors of size 128; dropout 0.10 for the model and for the settings\\
+Noise schedule & 1,000 steps; $\beta$ rises linearly from $10^{-4}$ to 0.02; the model predicts noise\\
+Training (epoch 10) & AdamW, batch 4, learning rate $10^{-4}$, weight decay $10^{-5}$, gradient clipping at 1.0, mixed precision\\
 Original CNN & 30 epochs, batch 32, learning rate $3\times10^{-4}$, weight decay $10^{-4}$, dropout 0.20\\
-Held-out ResNet-18 & Seed 0, 40 epochs, selected at epoch 31, AdamW with OneCycleLR, batch 64, max learning rate $10^{-3}$, weight decay $5\times10^{-4}$\\
-Field-strength edit & Epoch 10 primary, epoch 110 secondary, $(\tedit,w)=(100,5)$\\
-Manufacturer edit & Epoch 10, $(\tedit,w)=(300,5)$\\
-Static noise & Gaussian $\sigma=0.03$ on the normalised scale\\
+Independent ResNet-18 & Seed 0, 40 epochs, best at epoch 31, AdamW with OneCycleLR, batch 64, peak learning rate $10^{-3}$, weight decay $5\times10^{-4}$\\
+Field strength edits & Epoch 10 (main) and epoch 110; $(\tedit,w)=(100,5)$\\
+Manufacturer edits & Epoch 10; $(\tedit,w)=(300,5)$\\
+Gaussian noise & $\sigma=0.03$ on the $[0,1]$ scale\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Outcomes and Uncertainty}\label{sec:outcomes}
-An edit is a hit for an assessor when the assessor's most probable label is the requested label. For each identical edit we subtract the held-out ResNet-18's hit from the original predictor's hit. These paired differences are averaged within each patient, and patients are weighted equally. The 95\% intervals are percentiles of 10,000 whole-patient bootstrap draws, unstratified for the historical cohort and stratified by manufacturer and source field strength for the fresh cohort. The historical rates in the abstract keep the earlier slice-weighted estimate and its clustered bootstrap intervals.
+\subsection{How We Measure Success}\label{sec:outcomes}
+An edit counts as a hit for a classifier when the classifier's most likely answer is the requested setting. For each edited slice we take the original CNN's hit minus the independent ResNet-18's hit. We average these differences over each patient's slices and give every patient the same weight. For the 95\% intervals we resampled whole patients 10,000 times. For the new patients the resampling kept the balance of manufacturers and field strengths. For the original test set it did not. The two rates for the original test set in the abstract are averages over slices, as in our earlier analysis.
 
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=.95\textwidth]{discordant_edits.pdf}
-  \caption{Two fresh field-strength edits on which the assessors disagree, the first eligible case in each direction (top: 1.5 to 3.0\,T; bottom: 3.0 to 1.5\,T). Both assessors labelled each source correctly. Only the original CNN assigns the requested strength to the edit. Columns show the source, its same-noise source-label replay, the target edit, the absolute difference and local SSIM between edit and source, and the intensity histograms of source and edit. Images and maps share scales across rows, and histograms give pixel fractions.}
+  \caption{\capfont Two edits on which the classifiers disagree, one in each direction (top: 1.5 to 3.0\,T; bottom: 3.0 to 1.5\,T). Both classifiers label the original slice correctly, but only the original CNN accepts the edit. The maps compare the edit with the original slice and share one scale per column.}
   \label{fig:examples}
 \end{figure*}
 
 \section{Results}\label{sec:results}
-\subsection{Assessor Performance on Real Slices}
-Before scoring edits, we checked both assessors on the unedited fresh slices and on vertically flipped copies (Table~\ref{tab:native}). Both classify most native field strengths correctly. The original CNN identifies every native manufacturer, but after a vertical flip it gets 1.0\% right, so its manufacturer decision follows image orientation. The held-out ResNet-18 keeps its manufacturer accuracy after the flip.
+\subsection{Disagreement on the Same Field Strength Edits}
+Table~\ref{tab:primary} gives the hit rates of both classifiers on the same edited slices. In every row the original CNN accepts far more edits than the independent ResNet-18. Of the 300 edits on new patients at epoch 10, the original CNN alone accepted 217, both classifiers accepted 68, neither accepted 14, and the independent ResNet-18 alone accepted one. The gap is \FreshForwardGap{} points for edits from 1.5 to 3.0\,T and \FreshReverseGap{} points for edits from 3.0 to 1.5\,T. Both classifiers labelled the original slice correctly for \FreshCorrectSlices{} slices from \FreshCorrectPatients{} patients, and on these slices the gap is \FreshBothCorrect{} points. When we leave out one patient at a time, the gap stays between 71.5 and 73.6 points.
+
+We also made the same edits on the new patients with the model trained to epoch 110, using the same slices and random seeds. The independent ResNet-18 then accepted many more edits, and the gap fell by 28.3 points [20.7, 36.0].
 
 \begin{table}[!t]
-\caption{Accuracy of each assessor on unedited fresh Duke slices and on their vertical flips}
-\label{tab:native}
-\centering\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Setting and view & Original CNN & Held-out ResNet-18\\
-\midrule
-\NativeRows
-\bottomrule
-\end{tabular}
-
-\smallskip
-\footnotesize Accuracy in percent [95\% patient CI].
-\end{table}
-
-\subsection{Same-Image Field-Strength Disagreement}
-Table~\ref{tab:primary} gives the field-strength hit rates of both assessors on identical edits. On every row the original CNN reports far more hits than the held-out ResNet-18. Of the 300 fresh epoch-10 edits, 217 were hits for the original CNN alone, 68 for both assessors, 14 for neither and one for the held-out ResNet-18 alone. The gap is \FreshForwardGap{} points for 1.5 to 3.0\,T and \FreshReverseGap{} points for the reverse direction. When the analysis keeps only the \FreshCorrectSlices{} slices from \FreshCorrectPatients{} patients whose native source both assessors classify correctly, the gap is \FreshBothCorrect{} points. Leaving out one patient at a time moves the fresh epoch-10 gap between 71.5 and 73.6 points.
-
-The epoch-110 checkpoint, run on the same fresh inputs and seeds, raises the held-out ResNet-18's hit rate and narrows the gap by 28.3 points [20.7, 36.0]. All planned field-strength edits completed at both checkpoints.
-
-\begin{table}[!t]
-\caption{Field-strength hit rates of the two assessors on identical diffusion edits}
+\caption{\capfont Field strength hit rates of the two classifiers on the same edited slices}
 \label{tab:primary}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Cohort, epoch & Original (\%) & Held-out (\%) & Gap (pp)\\
+Data and model & Original CNN (\%) & Independent ResNet-18 (\%) & Gap (points)\\
 \midrule
 \PrimaryRows
 \bottomrule
 \end{tabular}
 
 \smallskip
-\footnotesize Gap is original CNN minus held-out ResNet-18. Brackets give equal-patient 95\% bootstrap intervals.
+\footnotesize Gap: original CNN minus independent ResNet-18. Brackets: 95\% bootstrap intervals over patients, with equal weight per patient.
 \end{table}
 
-\subsection{Histogram Matching and Matched Replays}
-Table~\ref{tab:methods} scores every method and control on the same fresh sources at epoch 10. Under the original CNN, diffusion beats histogram matching by 66.3 points. Under the held-out ResNet-18 the advantage is 6.3 points with an interval that reaches zero. The difference between these two advantages is \MethodInteraction{} points, so the choice of assessor alone decides whether diffusion looks much better than a simple intensity transform.
+\subsection{Histogram Matching and the Control Runs}
+Table~\ref{tab:methods} shows every method on the same slices from the new patients at epoch 10. According to the original CNN, diffusion beats histogram matching by 66.3 points. According to the independent ResNet-18, it wins by only 6.3 points, and the interval reaches zero. The two advantages differ by \MethodInteraction{} points. Which classifier we ask therefore decides whether diffusion looks much better than a simple change of pixel values.
 
-The controls show what each assessor rewards. Gaussian noise drives the original CNN to label every one of the 300 noisy slices 3.0\,T, which yields 50\% because half of the requests point in each direction. Unconditional replay reaches 31.0\% under the same assessor. The held-out ResNet-18 gives few hits to any control, yet it still prefers the target edit, by \VsSourceLabel{} points over source-label replay and \VsUnconditional{} points over unconditional replay. The requested field strength therefore changes the image in a way this assessor detects, although far less often than the original CNN suggests.
+The other rows show what each classifier responds to. Gaussian noise alone made the original CNN call all 300 slices 3.0\,T. Because half of the requests were for 3.0\,T, this gives exactly 50\%. The same classifier also accepted 31.0\% of the control runs without settings. The independent ResNet-18 accepted few of the simple alternatives, but it still preferred the real edits: \VsSourceLabel{} points more hits than the control with the original settings and \VsUnconditional{} points more than the control without settings. So the request does change the image in a way this classifier can detect, although much less often than the original CNN suggests.
 
 \begin{table}[!t]
-\caption{Field-strength hit rates of diffusion, histogram matching and four controls on the same fresh sources at epoch 10}
+\caption{\capfont Field strength hit rates of diffusion and five alternatives on the same slices (new patients, epoch 10)}
 \label{tab:methods}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Method or control & Original & Held-out\\
+Method & Original CNN & Independent ResNet-18\\
 \midrule
 \MethodRows
 \bottomrule
 \end{tabular}
 
 \smallskip
-\footnotesize Target hits are percentages. The last row is in percentage points. Brackets give 95\% patient-bootstrap intervals.
+\footnotesize Hit rates in percent; the last row is in percentage points. Brackets: 95\% bootstrap intervals over patients.
 \end{table}
 
-\subsection{Where Field-Strength Edits Change the Image}
-Relative to its matched source-label replay, a target edit lowers the patient-mean SSIM to the source by \SourceSSIM{} (estimate [95\% CI]). The request therefore costs little source similarity beyond what the noise-and-denoise process already removes. Figure~\ref{fig:examples} shows one disagreement in each direction. Both sources are classified correctly by both assessors, and only the original CNN accepts the edit. The replay column shows what the same noise produces without the request. The difference and SSIM maps locate the changes, and the histograms show the shift in intensity. Neither map explains why the two assessors reach opposite verdicts on the same image.
+\subsection{Where the Edits Change the Image}
+Compared with the control run that keeps the original settings, a real edit lowers the average SSIM to the original slice by \SourceSSIM{} (estimate [95\% interval]). The request therefore removes very little similarity beyond what adding and removing noise already removes. Figure~\ref{fig:examples} shows one disagreement in each direction. Both classifiers label each original slice correctly, but only the original CNN accepts the edit. The control column shows what the same noise produces without the request. The difference and SSIM maps show where the image changed, and the histograms show the shift in pixel values. The maps do not explain why the two classifiers disagree about the same image.
 
-\subsection{Manufacturer Follow-Up}
-For manufacturer edits we compared each target edit with its same-noise source-label replay (Table~\ref{tab:mfg}). The held-out ResNet-18 assigns the requested manufacturer to 40.7\% of target edits and 10.0\% of replays, a paired difference of 30.7 points. The original CNN gives no hits to replays and 55.0\% to target edits. Because that assessor's manufacturer decision follows orientation on real slices (Table~\ref{tab:native}), its manufacturer result is the weaker of the two. All planned manufacturer edits completed.
+\subsection{Manufacturer Edits}
+For manufacturer edits we compared each real edit with its control run that keeps the original settings (Table~\ref{tab:mfg}). The independent ResNet-18 saw the requested manufacturer in 40.7\% of real edits and 10.0\% of control runs, a difference of 30.7 points. The original CNN accepted 55.0\% of real edits and none of the control runs.
 
 \begin{table}[!t]
-\caption{Manufacturer hit rates for target edits and same-noise source-label replays on fresh Duke slices}
+\caption{\capfont Manufacturer hit rates for real edits and for control runs that keep the original settings (new patients)}
 \label{tab:mfg}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Assessor & Target (\%) & Replay (\%) & Gap (pp)\\
+Classifier & Real edit (\%) & Control run (\%) & Difference (points)\\
 \midrule
 \ManufacturerRows
 \bottomrule
 \end{tabular}
 
 \smallskip
-\footnotesize The gap is target minus replay. Both arms are scored against the requested manufacturer. Brackets give 95\% patient-bootstrap intervals.
+\footnotesize Both columns are judged against the requested manufacturer. Brackets: 95\% bootstrap intervals over patients.
 \end{table}
 
 \FloatBarrier
 \section{Discussion}\label{sec:discussion}
-The field-strength hit rate depends heavily on the assessor. The gap appears in both directions, on the historical and fresh cohorts, and after removing slices whose source either assessor misclassifies. It also reverses the reading of the baseline comparison: under one assessor diffusion is far ahead of histogram matching, and under the other the two are close. A single hit rate, reported without naming the classifier, would have supported either conclusion.
+How often a field strength edit counts as successful depends strongly on which classifier is asked. The gap appears in both directions, on the original test set and on the new patients, and also when we keep only slices that both classifiers label correctly before editing. It even changes the comparison with histogram matching: with one classifier diffusion is far ahead, and with the other the two methods are close. A single hit rate reported without naming the classifier could support either conclusion.
 
-The two assessors still agree on one point. Both give more hits to the target edit than to the replays that share its noise, so the conditioning signal reaches the image. The original CNN, however, also accepts Gaussian noise and many unconditional replays, which suggests that it reacts to general texture or intensity changes along with any field-strength cue. The held-out ResNet-18 was trained on other patients and with orientation and intensity augmentation, so it is less open to these shortcuts. Its lower hit rate is the more cautious estimate. It is still a classifier, and it can miss real acquisition changes or reward cues of its own. The epoch-110 checkpoint narrowed the gap, so more training changed the edits in a way the held-out ResNet-18 recognised more often. We cannot tell from these data which image features drive individual verdicts.
+The two classifiers do agree on one point. Both accept the real edits more often than the control runs that use the same noise, so the request does reach the image. The original CNN, however, also accepts Gaussian noise and many control runs without settings. This suggests that it reacts to general changes in texture or brightness as well as to any real field strength cue. The independent ResNet-18 was trained on other patients and with random changes to brightness, contrast and noise, so it is less likely to be fooled by such cues. Its lower hit rate is the more careful estimate. It is still only a classifier: it may miss real changes or reward cues of its own. Training the editor for longer, to epoch 110, narrowed the gap, so the later edits look more like the requested field strength to the independent ResNet-18. Our data cannot show which image features drive each verdict.
 
 \section{Limitations}\label{sec:limitations}
-Both cohorts come from one collection and one axial series. Patient separation controls reuse within Duke, but performance on other sites and sequences is unmeasured. The only external collection we screened did not match the sequence. In retrospective data, manufacturer, field strength and other protocol choices co-vary, so an assessor may learn one through another.
+All our images come from one hospital collection and one MRI sequence. Using new patients rules out reuse of the same people, but we have not measured how the results hold on other hospitals or other sequences. In collections like this one, the manufacturer, the field strength and other settings tend to occur together, so a classifier may learn one through another.
 
-We have no scans of the same breast under both settings, so neither assessor can confirm that an edit matches a real acquisition. The intervals describe sampling over patients for fixed checkpoints and assessors. The images are two-dimensional and $128\times128$, and SSIM to the source measures correspondence with the input. Lesion preservation, volumetric consistency and diagnostic use need separate assessment by qualified readers.
+We have no scans of the same breast at both settings, so neither classifier can confirm that an edit looks like a real scan. The intervals cover variation between patients for fixed models and classifiers. The images are 2D slices of $128\times128$ pixels, and SSIM only measures similarity to the input. Whether the edits keep lesions intact, stay consistent across neighbouring slices and remain useful for diagnosis needs separate checks by qualified readers.
 
 \section{Conclusion and Future Work}\label{sec:conclusion}
-We edited Duke breast MRI slices towards a different field strength or manufacturer with a conditional diffusion model and scored the same edits with two frozen assessors. The original predictor accepted most field-strength edits, while a ResNet-18 trained on separate patients accepted about a quarter of them on fresh patients. The gap reproduced on previously unused patients and decided whether diffusion appeared to outperform histogram matching. Same-noise replays showed that the held-out ResNet-18 still responded to the requested field strength. Counterfactual editing studies should therefore name the assessor behind each hit rate, report the matched controls and show source-image evidence alongside it.
+We used a conditional diffusion model to change the field strength or manufacturer of Duke breast MRI slices and asked two fixed classifiers to judge the same edits. The original CNN accepted most field strength edits, while a ResNet-18 trained on other patients accepted about a quarter of them on new patients. The gap appeared again on patients the project had never used, and it decided whether diffusion seemed better than histogram matching. Control runs with the same noise showed that the independent ResNet-18 still noticed the requested field strength. Studies that edit medical images in this way should name the classifier behind each hit rate and report control runs and image comparisons next to it.
 
-Three steps would extend this work. The first is to run the frozen comparison on an independent breast MRI collection with a matched sequence, and ideally on paired acquisitions of the same patients. The second is to compare the editor with a published learned method under the same inputs and assessors. The third is a blinded review by qualified readers with sequence-matched anatomy and lesion annotations, which would test whether the edits keep the structures needed for downstream use.
+There are three clear next steps. The first is to repeat the comparison on a separate breast MRI collection that uses the same kind of scan, ideally with patients scanned on both settings. The second is to compare the editor with a published learned method on the same slices and classifiers. The third is a blind review by radiologists, using marked anatomy and lesions, to check whether the edits keep the structures needed for later use.
 
 \section*{Code Availability}
-The source code, configuration files and epoch-10 diffusion and predictor checkpoints are available at \url{https://github.com/naman777/counterfactual-mri-generation}. The Duke images can be obtained from The Cancer Imaging Archive~\cite{duke2021}.
+The source code, configuration files and the epoch 10 diffusion and CNN checkpoints are available at \url{https://github.com/naman777/counterfactual-mri-generation}. The Duke images can be obtained from The Cancer Imaging Archive~\cite{duke2021}.
 
 \section*{Acknowledgment}
 The authors thank the contributors to the Duke Breast Cancer MRI

@@ -1,26 +1,25 @@
-% Pseudocode uses the frozen sampler's zero-based schedule.
+% Steps follow the frozen sampler, which counts timesteps from 0.
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
 \refstepcounter{algorithm}\label{alg:edit}%
 \hrule height 0.6pt
 \vspace{5pt}
-\textbf{Algorithm \thealgorithm. Acquisition-conditioned slice edit}
+\textbf{Algorithm \thealgorithm. Editing one slice towards a new scanner setting}
 \par\vspace{4pt}\hrule height 0.35pt\vspace{5pt}
 \small
 \renewcommand{\arraystretch}{1.08}
 \begin{tabular}{@{}r@{\hspace{0.8em}}p{\dimexpr\linewidth-1.5em\relax}@{}}
- & \textbf{Input}\quad Source slice $\src$, source metadata $\csrc$,
-   requested values, edit step $\tedit$, scale $w$\\
-1 & Copy $\csrc$ to $\ctgt$ and replace the requested categorical entry.\\
-2 & Scale the source to $2\src-1$ and initialise $v_{\tedit}$
-    by sampling the forward process in~\eqref{eq:forward}.\\
+ & \textbf{Input}\quad Slice $\src$, its settings $\csrc$, the setting to change,
+   starting step $\tedit$, guidance scale $w$\\
+1 & Set $\ctgt$ equal to $\csrc$, then change the requested setting.\\
+2 & Rescale the slice to $2\src-1$ and add noise up to step $\tedit$ with~\eqref{eq:forward} to get $u_{\tedit}$.\\
 3 & \textbf{For} $t=\tedit,\ldots,0$:\\
-4 & \quad Evaluate the U-Net on $v_t$ with target and null metadata.\\
-5 & \quad Combine the estimates into $\tilde\epsilon_t$ using~\eqref{eq:guidance}.\\
-6 & \quad Update to $v_{t-1}$ using the DDPM mean and add noise with variance $\beta_t$ if $t>0$.\\
-7 & Convert the final sample to $\edit=\operatorname{clip}((v_{-1}+1)/2,0,1)$.\\
-8 & Compare $(\src,\edit)$ and score both with each frozen assessor.\\
- & \textbf{Output}\quad Edited slice, comparison maps, histograms, and scores.\\
+4 & \quad Run the U-Net on $u_t$ twice, once with $\ctgt$ and once with the null embedding.\\
+5 & \quad Mix the two noise estimates into $\tilde\epsilon_t$ with~\eqref{eq:guidance}.\\
+6 & \quad Take one DDPM step to $u_{t-1}$, adding noise of variance $\beta_t$ while $t>0$.\\
+7 & Map the result back to $[0,1]$: $\edit=\operatorname{clip}((u_{-1}+1)/2,0,1)$.\\
+8 & Make the difference map, SSIM map and histograms, and let both classifiers predict the setting of $\src$ and $\edit$.\\
+ & \textbf{Output}\quad The edited slice, its maps and histograms, and the two classifiers' predictions.\\
 \end{tabular}
 \par\vspace{5pt}\hrule height 0.6pt
 \end{minipage}
