@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This licence covers the source code and documentation in this repository.
-It does not cover the Duke Breast Cancer MRI data, which is not included and is
-distributed by The Cancer Imaging Archive under its own terms
-(https://doi.org/10.7937/TCIA.e3sv-re93). Third-party material, including the
-paper by Morão et al. in base-paper/, remains under its original licence.

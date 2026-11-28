@@ -25,6 +25,14 @@ Imaging Archive (https://doi.org/10.7937/TCIA.e3sv-re93) under its terms of use.
 The [reproducibility guide](REPRODUCIBILITY.md) identifies the actual data splits,
 frozen models, result sources, commands and environment limits.
 
+## Licence
+
+The source code and documentation are released under the [MIT licence](LICENSE).
+The licence does not cover the Duke Breast Cancer MRI data, which is not included
+and is distributed by The Cancer Imaging Archive under its own terms. Third-party
+material, including the paper by Morão et al. in `base-paper/`, keeps its original
+licence.
+
 ## Run the local demo
 
 From this directory, with the research inputs and dependencies already present:
