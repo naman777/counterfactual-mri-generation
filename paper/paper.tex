@@ -98,7 +98,7 @@ An edit starts from a slice $\src$, scaled to $[0,1]$, and its settings $\csrc=(
 \begin{figure}[!t]
   \centering
   \input{figures/pipeline}
-  \caption{\capfont Overview. Noise is added to the slice, and the model removes it under the requested setting. The edit is compared with the original slice, and both classifiers predict its setting.}
+  \caption{\capfont Overview of how one slice is edited and checked.}
   \label{fig:pipeline}
 \end{figure}
 
@@ -112,12 +112,12 @@ The slice is first rescaled to $u_{\mathrm{clean}}=2\src-1$. Equation~\eqref{eq:
 \end{equation}
 Here $t$ is the step and $\beta_j$ sets how much noise each step adds.
 
-The model turns the settings into one vector. Manufacturer and field strength each have a learned lookup table, and a small multilayer perceptron (MLP) turns the echo time into a vector of the same size. The three vectors are joined and projected to the settings vector $c$. A sine and cosine encoding of the step, followed by a second MLP, gives the step vector $e_t$. Inside the U-Net, every residual block adds a projection of $[e_t;c]$ to its features. As the decoder increases the image size, it joins in the features of the matching encoder level. The output is a noise estimate with the same size as the input. Figure~\ref{fig:unet} shows the sizes of these parts.
+The model turns the settings into one vector. Manufacturer and field strength each have a learned lookup table, and a small multilayer perceptron (MLP) turns the echo time into a vector of the same size. The three vectors are joined and projected to the settings vector $c$. A sine and cosine encoding of the step, followed by a second MLP, gives the step vector $e_t$. Inside the U-Net, every residual block adds a projection of $[e_t;c]$ to its features. As the decoder increases the image size, it joins in the features of the matching encoder level. The output is a noise estimate with the same size as the input. Figure~\ref{fig:unet} shows these parts. Its top half turns the settings and the step into $c$ and $e_t$. Its bottom half shows the encoder, bottleneck and decoder with their sizes, and the dashed arrows are the skip connections.
 
 \begin{figure}[!t]
   \centering
   \input{figures/conditional_unet}
-  \caption{\capfont The U-Net that predicts the noise. Top: the settings and the step become the vectors $c$ and $e_t$, which enter every residual block. Bottom: the encoder, bottleneck and decoder; dashed arrows are skip connections.}
+  \caption{\capfont The U-Net that predicts the noise, with its settings and step inputs.}
   \label{fig:unet}
 \end{figure}
 
@@ -154,7 +154,7 @@ All images come from the Duke Breast Cancer MRI collection~\cite{duke2021,saha20
 Table~\ref{tab:datasets} gives the size of each part. The original cohort of 103 patients was used to train the editor and the original CNN, and 100 slices from its test set were edited. For the second evaluation we left out the 198 patients that had been used anywhere in the project. From the remaining patients we chose 60, with 15 for each combination of manufacturer and field strength, and fixed five slices per patient before editing any image.
 
 \begin{table}[!t]
-\caption{\capfont Patients and slices from the Duke collection. Only the last two rows were edited.}
+\caption{\capfont Duke patients and slices used}
 \label{tab:datasets}
 \centering\small
 \begin{tabular}{@{}lrr@{}}
@@ -176,7 +176,7 @@ Table~\ref{tab:settings} gives the training and editing settings of the editor a
 Besides diffusion we used five simple alternatives. Histogram matching changes the pixel values of a slice so that their spread matches a reference histogram of the requested field strength, taken from the original training set. The unedited slice shows how often a classifier already sees the other field strength. Gaussian noise adds random noise without any target. The last two are control runs of the editor. They use the same starting step and the same random noise as the real edit, but no request. One keeps the original settings, and the other gives the model no settings at all ($w=0$). Both are judged against the setting requested for the real edit. They show how many hits come only from adding noise and removing it again. For manufacturer edits we compared the real edit with the control that keeps the original settings.
 
 \begin{table}[!t]
-\caption{\capfont Training and editing settings of the diffusion editor and the two classifiers}
+\caption{\capfont Training and editing settings}
 \label{tab:settings}
 \centering\small
 \begin{tabular}{@{}p{.29\columnwidth}p{.65\columnwidth}@{}}
@@ -201,7 +201,7 @@ An edit counts as a hit for a classifier when the classifier's most likely answe
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=.95\textwidth]{discordant_edits.pdf}
-  \caption{\capfont Two edits on which the classifiers disagree, one in each direction (top: 1.5 to 3.0\,T; bottom: 3.0 to 1.5\,T). Both classifiers label the original slice correctly, but only the original CNN accepts the edit. The maps compare the edit with the original slice and share one scale per column.}
+  \caption{\capfont Two edits on which the classifiers disagree (top: 1.5 to 3.0\,T; bottom: 3.0 to 1.5\,T).}
   \label{fig:examples}
 \end{figure*}
 
@@ -212,7 +212,7 @@ Table~\ref{tab:primary} gives the hit rates of both classifiers on the same edit
 We also made the same edits on the new patients with the model trained to epoch 110, using the same slices and random seeds. The independent ResNet-18 then accepted many more edits, and the gap fell by 28.3 points [20.7, 36.0].
 
 \begin{table}[!t]
-\caption{\capfont Field strength hit rates of the two classifiers on the same edited slices}
+\caption{\capfont Field strength hit rates on the same edits}
 \label{tab:primary}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -234,7 +234,7 @@ Table~\ref{tab:methods} shows every method on the same slices from the new patie
 The other rows show what each classifier responds to. Gaussian noise alone made the original CNN call all 300 slices 3.0\,T. Because half of the requests were for 3.0\,T, this gives exactly 50\%. The same classifier also accepted 31.0\% of the control runs without settings. The independent ResNet-18 accepted few of the simple alternatives, but it still preferred the real edits: \VsSourceLabel{} points more hits than the control with the original settings and \VsUnconditional{} points more than the control without settings. So the request does change the image in a way this classifier can detect, although much less often than the original CNN suggests.
 
 \begin{table}[!t]
-\caption{\capfont Field strength hit rates of diffusion and five alternatives on the same slices (new patients, epoch 10)}
+\caption{\capfont Field strength hit rates of all methods}
 \label{tab:methods}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -251,13 +251,13 @@ Method & Original CNN & Independent ResNet-18\\
 \end{table}
 
 \subsection{Where the Edits Change the Image}
-Compared with the control run that keeps the original settings, a real edit lowers the average SSIM to the original slice by \SourceSSIM{} (estimate [95\% interval]). The request therefore removes very little similarity beyond what adding and removing noise already removes. Figure~\ref{fig:examples} shows one disagreement in each direction. Both classifiers label each original slice correctly, but only the original CNN accepts the edit. The control column shows what the same noise produces without the request. The difference and SSIM maps show where the image changed, and the histograms show the shift in pixel values. The maps do not explain why the two classifiers disagree about the same image.
+Compared with the control run that keeps the original settings, a real edit lowers the average SSIM to the original slice by \SourceSSIM{} (estimate [95\% interval]). The request therefore removes very little similarity beyond what adding and removing noise already removes. Figure~\ref{fig:examples} shows one disagreement in each direction. Both classifiers label each original slice correctly, but only the original CNN accepts the edit. The control column shows what the same noise produces without the request. The difference and SSIM maps compare each edit with its original slice and use one scale per column. They show where the image changed, and the histograms show the shift in pixel values. The maps do not explain why the two classifiers disagree about the same image.
 
 \subsection{Manufacturer Edits}
 For manufacturer edits we compared each real edit with its control run that keeps the original settings (Table~\ref{tab:mfg}). The independent ResNet-18 saw the requested manufacturer in 40.7\% of real edits and 10.0\% of control runs, a difference of 30.7 points. The original CNN accepted 55.0\% of real edits and none of the control runs.
 
 \begin{table}[!t]
-\caption{\capfont Manufacturer hit rates for real edits and for control runs that keep the original settings (new patients)}
+\caption{\capfont Manufacturer hit rates}
 \label{tab:mfg}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
