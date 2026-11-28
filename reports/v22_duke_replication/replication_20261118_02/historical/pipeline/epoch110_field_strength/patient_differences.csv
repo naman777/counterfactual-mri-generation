@@ -1,0 +1,3 @@
+patient_id,mfg,fs,slices,hit_fraction_original,hit_fraction_heldout,difference,leave_one_out_difference
+Breast_MRI_068,0,1,1,1.0,0.0,1.0,0.0
+Breast_MRI_210,1,0,1,1.0,1.0,0.0,1.0

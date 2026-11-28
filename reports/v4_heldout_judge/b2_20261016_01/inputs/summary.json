@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "plan_run": "preflight_20261016_01",
+  "download_receipt": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\download_preflight_20261016_01_recovery_01\\result.json",
+  "processed_patients": 64,
+  "processed_slices": 3981,
+  "rejected_slices": 0,
+  "train_slices": 2981,
+  "val_slices": 1000,
+  "pack_path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\preprocess_preflight_20261016_01\\heldout_train_val_float32.npz",
+  "pack_sha256": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8",
+  "pack_bytes": 158696436,
+  "plan_sha256": "fe6976bb2975bc30b7e0acc711ffe384b6275adfc43c62e0c76c062963d9cf06",
+  "verified_headers_sha256": "ac0daf0b236b3cd30260144724101216b34d1aa8eae98f6897b4a4129c4579a3",
+  "preprocess_source_sha256": "9aeb7be757c6b8b3414db3f1408e7604cd32f5f9ffc70c9f0449bb41b64d1fa5",
+  "shared_preprocess_source_sha256": "2bdb77560b2fd1c401683721e4b9746e1552b46fbcf4a5eacddf41152df443bd",
+  "original_files_unchanged": true,
+  "original_file_sha256": {
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\label_maps\\echo_time_stats.json": "a9a323c7546afeda44c16bd544b811543f40ff7eb9dd5085c6ee11d096a38f50",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\label_maps\\field_strength_to_id.json": "71517831413fd0f942224563ca2299862db896dc1f3397177bccbf0c3d8cf3b7",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\label_maps\\manufacturer_to_id.json": "acaa025635a11de4d4c6301f0d6acc5b3bb3cef6b7252ba5c70c0e3515288c8f",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\test.csv": "7cdea36d0d5804a34c2dcc3685b15f4bb85c01c999e83cdfabcc58895e92651c",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\train.csv": "b72b9470274dc481084152bf75b06e1a6811a24fe111eb08cb27b9300ecad724",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\val.csv": "80ff495a52db13bdcd8d3a6ee9780405a67226f9d4f6616ce3c7b1b15107e52f"
+  },
+  "echo_normalisation": "original statistics; not refitted or clipped",
+  "echo_outside_original_range": 65,
+  "cloud_training_launched": false,
+  "pack_contains_original_test": false
+}

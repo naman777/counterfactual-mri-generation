@@ -1,0 +1,14 @@
+{
+  "train": {
+    "slices": 4434,
+    "patients": 72
+  },
+  "val": {
+    "slices": 987,
+    "patients": 15
+  },
+  "test": {
+    "slices": 934,
+    "patients": 16
+  }
+}

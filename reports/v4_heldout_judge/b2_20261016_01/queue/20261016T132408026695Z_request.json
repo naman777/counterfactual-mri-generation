@@ -1,0 +1,8 @@
+{
+  "explicit_compute_approval_supplied": true,
+  "total_allowance_usd": 5.0,
+  "setup_reserve_usd": 0.25,
+  "controller_cap_usd": 4.75,
+  "wait_for_other_apps": true,
+  "requires_local_machine_online_until_dispatch": true
+}

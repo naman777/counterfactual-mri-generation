@@ -1,0 +1,23 @@
+{
+  "seed": 0,
+  "epochs": 40,
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "resnet_reference": {
+    "family": "orientation_robust",
+    "seed": 0,
+    "checkpoint": "training/orientation_robust_seed0/judge_heldout_resnet18_seed0.pt",
+    "training_json": "training/orientation_robust_seed0/train.json",
+    "sha256": "a7542c07b05f903f6d1346257c86cea2f833b49e6433188b4c37f9404b8d15c5"
+  },
+  "architecture": "Original four-block predictor and its shared layer with two supervised classification heads",
+  "recipe": "Frozen held-out ResNet-18 recipe including input scaling, augmentations, loss and selection",
+  "inputs": {
+    "reports/v4_heldout_judge/b2_20261016_01/inputs/heldout_train_val_float32.npz": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8",
+    "reports/v4_heldout_judge/b2_20261016_01/inputs/summary.json": "b3f8197ea0e771130fe889ca455647bbcb3518a5eb2f5ba1f3bad318192f3686",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed0/train.json": "69e817f15dc9c604ddc73b323e9b37de91b12285bcc406e36a4793267ad93265",
+    "scripts/fresh_duke/assessor_cnn.py": "9dafcd4935c060ce02c43624fcc54ce5b443c6841fbeb827950b5ceaf4bff17b",
+    "scripts/v4_heldout/train_judge.py": "fd884fc2db5342d723c62cce4613087d9bdb8a4d2e87ca11ad9667350b5b39d3",
+    "src/models/predictor.py": "a6c7cf393fd73452d017f4919cbb5bb634538f313637c0c85cb4322f8cb13fd8"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "index_package_version": "23.10.1",
+  "files": [
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\train.csv",
+      "bytes": 2740867,
+      "sha256": "b72b9470274dc481084152bf75b06e1a6811a24fe111eb08cb27b9300ecad724"
+    },
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\val.csv",
+      "bytes": 610985,
+      "sha256": "80ff495a52db13bdcd8d3a6ee9780405a67226f9d4f6616ce3c7b1b15107e52f"
+    },
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\test.csv",
+      "bytes": 577594,
+      "sha256": "7cdea36d0d5804a34c2dcc3685b15f4bb85c01c999e83cdfabcc58895e92651c"
+    },
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\metadata\\clean_metadata.csv",
+      "bytes": 56303111,
+      "sha256": "b4c6c456506a87bfdf968611b86be7bebabd56b2bd886647bea2af50e9bc2b54"
+    },
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\full\\archive\\Clinical_and_Other_Features.xlsx",
+      "bytes": 595608,
+      "sha256": "8ef0945c9f7513acd2d9c6e8866d98f2234dd78443110d9496c24a82dbbc7e6f"
+    },
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\full\\archive\\Patient class labels.csv",
+      "bytes": 22166,
+      "sha256": "549975c5d6b43d7503283b11877dd89fb6b215fad3687907289950bada660e30"
+    },
+    {
+      "path": "C:\\Users\\naman\\AppData\\Roaming\\Python\\Python312\\site-packages\\idc_index_data\\idc_index.parquet",
+      "bytes": 70042628,
+      "sha256": "ee8e425659fd5d915c5244ecbe156923ca56cfabe190a3eecfc6289d8c1c2cd0"
+    },
+    {
+      "path": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\scripts\\v4_heldout\\audit.py",
+      "bytes": 14554,
+      "sha256": "fe7cbe59a989f842360f7bd3d1af92e8bcb838f785538ca9907d8d46bc3511cc"
+    }
+  ]
+}

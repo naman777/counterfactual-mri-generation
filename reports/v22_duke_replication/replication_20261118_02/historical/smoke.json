@@ -1,0 +1,25 @@
+{
+  "tested_historical_examples": [
+    "example_000",
+    "example_001"
+  ],
+  "results": {
+    "10": {
+      "identity": 0.0,
+      "gaussian_noise": 0.019455619156360626,
+      "train_histogram": 0.028300177305936813,
+      "target": 0.027814209461212158,
+      "source_label_null": 0.026199351996183395,
+      "unconditional_w0": 0.024857301265001297
+    },
+    "historical_regeneration_max_abs": 0.0001958608627319336,
+    "110": {
+      "identity": 0.0,
+      "gaussian_noise": 0.019455619156360626,
+      "train_histogram": 0.028300177305936813,
+      "target": 0.02951120026409626,
+      "source_label_null": 0.02527550980448723,
+      "unconditional_w0": 0.021674945950508118
+    }
+  }
+}

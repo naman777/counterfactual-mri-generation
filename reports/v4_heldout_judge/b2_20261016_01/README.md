@@ -1,0 +1,9 @@
+# B2 held-out judge cloud run preparation
+
+Generated locally by `python -m scripts.v4_heldout.prepare_run`. No cloud launch or upload occurs here. `protocol.json` freezes patient separation, six training jobs (three orientation-robust primary seeds plus three legacy-augmentation comparisons), checkpoint selection, post-freeze test/re-grade plan, descriptive judge-validity flags and budget assumptions. `input_manifest.json` hashes every input file.
+
+`inputs/heldout_train_val_float32.npz` and `inputs/summary.json` copy the verified new-patient training pack and receipt. `inputs/old_counterfactual_sets.npz` stores the 13 existing diffusion/baseline image sets, while `inputs/old_sets.json` maps them to original test indices and immutable source files/hashes. No synthetic ablation or copied-paper numbers are used. The original B1 cloud pack is read by explicit namespace and hash; it is not overwritten.
+
+Launch only through scripts/v4_heldout/launch.py, after explicit extra compute approval. It checks that B1's app has ended before creating the new app. The remote controller uses one A10 GPU sequentially, reserves each complete worker timeout with a safety margin, and preserves completed/partial outputs on budget exhaustion or failure. This is a conservative scheduling guard, not a hard account-wide billing limit. Current price assumptions come from https://modal.com/pricing. The proposed allowance is US$5, with US$4.75 for the controller and US$0.25 setup reserve. No approval is implied by this file.
+
+Original test evaluation starts only after all six checkpoints are frozen. Re-grade outputs never change source labels/operating points. If B1/B3 stopped without its final marker, the available partial outputs are explicitly marked incomplete. Primary clean discrimination and orientation sensitivity must both be assessed before using the new judges as conclusive evidence.

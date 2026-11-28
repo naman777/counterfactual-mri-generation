@@ -1,0 +1,21 @@
+PatientID,descriptions,manufacturers,exact_ax_t1_slices
+Breast_MRI_040,ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn 4th pass | ax dyn pre | ax t1 tse +c,SIEMENS,0
+Breast_MRI_064,ax 3d dyn 1st pass | ax 3d dyn 2nd pass | ax 3d dyn 3rd pass | ax 3d dyn 4th pass | ax 3d dyn pre | ax t1 +c,GE MEDICAL SYSTEMS,0
+Breast_MRI_067,ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn 4th pass | ax dyn pre | ax t1 tse,SIEMENS,0
+Breast_MRI_097,ax 3d t1 bilateral | ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn pre,SIEMENS,0
+Breast_MRI_108,Ax 3D T1 NON FS | Ax Vibrant MultiPhase | Ph1/Ax Vibrant MultiPhase | Ph2/Ax Vibrant MultiPhase | Ph3/Ax Vibrant MultiPhase | Ph4/Ax Vibrant MultiPhase,GE MEDICAL SYSTEMS,0
+Breast_MRI_111,Ph1/ax 3d dyn | Ph2/ax 3d dyn | Ph3/ax 3d dyn | ax 3d dyn | ax t1 3mm,GE MEDICAL SYSTEMS,0
+Breast_MRI_138,Ax 3D T1 NON FS | Ax Vibrant MultiPhase | Ph1/Ax Vibrant MultiPhase | Ph2/Ax Vibrant MultiPhase | Ph3/Ax Vibrant MultiPhase | Ph4/Ax Vibrant MultiPhase,GE MEDICAL SYSTEMS,0
+Breast_MRI_209,ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn 4th pass | ax dyn pre | ax t1 tse +c,SIEMENS,0
+Breast_MRI_307,ax 3d t1 bilateral | ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn pre,SIEMENS,0
+Breast_MRI_322,1st ax dyn | 2nd ax dyn | 3rd ax dyn | 4th ax dyn | AX IDEAL Breast | ax 3d pre,GE MEDICAL SYSTEMS,0
+Breast_MRI_368,ax 3d t1 bilateral | ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn pre,SIEMENS,0
+Breast_MRI_494,ax 3d dyn 1st pass | ax 3d dyn 2nd pass | ax 3d dyn 3rd pass | ax 3d dyn 4th pass | ax 3d dyn pre | ax t1 +c,GE MEDICAL SYSTEMS,0
+Breast_MRI_500,ax 3d t1 bilateral | ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn pre,SIEMENS,0
+Breast_MRI_544,ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn 4th pass | ax dyn pre | ax t1 tse,SIEMENS,0
+Breast_MRI_553,Ax 3D T1 NON FS | Ax Vibrant MultiPhase | Ph1/Ax Vibrant MultiPhase | Ph2/Ax Vibrant MultiPhase | Ph3/Ax Vibrant MultiPhase | Ph4/Ax Vibrant MultiPhase,GE MEDICAL SYSTEMS,0
+Breast_MRI_665,ax 3d dyn 1st pass | ax 3d dyn 2nd pass | ax 3d dyn 3rd pass | ax 3d dyn 4th pass | ax 3d dyn pre | ax t1 +c,GE MEDICAL SYSTEMS,0
+Breast_MRI_716,Ph1/ax 3d dyn | Ph2/ax 3d dyn | Ph3/ax 3d dyn | ax 3d dyn | ax t1 3mm,GE MEDICAL SYSTEMS,0
+Breast_MRI_802,ax dyn 1st pass | ax dyn 2nd pass | ax dyn 3rd pass | ax dyn 4th pass | ax dyn pre | ax t1 tse,SIEMENS,0
+Breast_MRI_852,ax 3d dyn 1st pass | ax 3d dyn 2nd pass | ax 3d dyn 3rd pass | ax 3d dyn 4th pass | ax 3d dyn pre | ax t1 +c,GE MEDICAL SYSTEMS,0
+Breast_MRI_918,Ax 3D T1 NON FS | Ax Vibrant MultiPhase | Ph1/Ax Vibrant MultiPhase | Ph2/Ax Vibrant MultiPhase | Ph3/Ax Vibrant MultiPhase | Ph4/Ax Vibrant MultiPhase,GE MEDICAL SYSTEMS,0

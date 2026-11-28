@@ -1,0 +1,114 @@
+{
+  "all": {
+    "slices": 2,
+    "patients": 2,
+    "estimate": 0.5,
+    "lo95": 0.5,
+    "hi95": 0.5,
+    "original_predictor": {
+      "slices": 2,
+      "patients": 2,
+      "estimate": 1.0,
+      "lo95": 1.0,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 2,
+      "patients": 2,
+      "estimate": 0.5,
+      "lo95": 0.5,
+      "hi95": 0.5
+    },
+    "agreement_counts": {
+      "both_hit": 1,
+      "original_only": 1,
+      "heldout_only": 0,
+      "neither": 0
+    },
+    "slice_weighted_difference": 0.5
+  },
+  "source_correct_both": {
+    "slices": 2,
+    "patients": 2,
+    "estimate": 0.5,
+    "lo95": 0.5,
+    "hi95": 0.5,
+    "original_predictor": {
+      "slices": 2,
+      "patients": 2,
+      "estimate": 1.0,
+      "lo95": 1.0,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 2,
+      "patients": 2,
+      "estimate": 0.5,
+      "lo95": 0.5,
+      "hi95": 0.5
+    },
+    "agreement_counts": {
+      "both_hit": 1,
+      "original_only": 1,
+      "heldout_only": 0,
+      "neither": 0
+    },
+    "slice_weighted_difference": 0.5
+  },
+  "1.5T_to_3.0T": {
+    "slices": 1,
+    "patients": 1,
+    "estimate": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0,
+    "original_predictor": {
+      "slices": 1,
+      "patients": 1,
+      "estimate": 1.0,
+      "lo95": 1.0,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 1,
+      "patients": 1,
+      "estimate": 1.0,
+      "lo95": 1.0,
+      "hi95": 1.0
+    },
+    "agreement_counts": {
+      "both_hit": 1,
+      "original_only": 0,
+      "heldout_only": 0,
+      "neither": 0
+    },
+    "slice_weighted_difference": 0.0
+  },
+  "3.0T_to_1.5T": {
+    "slices": 1,
+    "patients": 1,
+    "estimate": 1.0,
+    "lo95": 1.0,
+    "hi95": 1.0,
+    "original_predictor": {
+      "slices": 1,
+      "patients": 1,
+      "estimate": 1.0,
+      "lo95": 1.0,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 1,
+      "patients": 1,
+      "estimate": 0.0,
+      "lo95": 0.0,
+      "hi95": 0.0
+    },
+    "agreement_counts": {
+      "both_hit": 0,
+      "original_only": 1,
+      "heldout_only": 0,
+      "neither": 0
+    },
+    "slice_weighted_difference": 1.0
+  }
+}

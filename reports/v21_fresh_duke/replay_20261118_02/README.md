@@ -1,0 +1,1 @@
+Produced by `python -m scripts.fresh_duke.acquire --dry-run-id <id>`. historical_replay.csv records the exact array matches by SOP UID. historical_skips.csv records rejected historical series encountered before a match.

@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "reports/v22_duke_replication/replication_20261118_02/protocol.json": "91f4ef155c5b3ad9382c4cd1c635a360ccaf34746f0247eb4dcd756a5ce7cb63",
+    "reports/v22_duke_replication/replication_20261118_02/complete.json": "ebcb0c7a5e6b3aac4245b84be233367563a75e20eaa4ea9b7108c1439c94940e",
+    "reports/v22_duke_replication/replication_20261118_02/inputs.csv": "6f0e0966dd487d78de8ce99da3982336894eca3edadbea9e575adc79b276a682",
+    "reports/v22_duke_replication/replication_20261118_02/static_field_strength.npz": "da54eb8c3356d5dcbf0151d58d9921e56886a74fe31ba1b977b4fc1c09f5fa92",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/generation.jsonl": "8c257cdf17afe4508cc6ef0fae4e8190060a336d8cc3d82372319121c409b510",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/complete.json": "4f9219ef5945e9ef47f7e1b62603682f3c5bca9f9736d8dda564d3b8eb82e902",
+    "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/generation.jsonl": "c4b4b3783a8690712138649fd63bfa8ed70ed9c06280db8ce40753be932a5b9e",
+    "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/complete.json": "f5b856027592b0c5c4c4ec0265a6e584fb430a130af5324e971d8958d3a04d39",
+    "reports/v22_duke_replication/verification_20261119_02/verified.json": "e0f00d11dc7fdcd613965cb1ff1000c5de02757c4128148f5c4730cfdbb4072e",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_manufacturer/generation.jsonl": "2b78f67cc71bbf882ea0d7e4dda2a7c4b36fed555749ca685346cb18bc49ccc3",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_manufacturer/complete.json": "4f95e6e524f34dca4397b1b5ea4fc509687c5ad3d1da035fac6a3fcd5e377200",
+    "data/processed/ax_t1_128/splits/train.csv": "b72b9470274dc481084152bf75b06e1a6811a24fe111eb08cb27b9300ecad724",
+    "pca_fit_array_sha256": "cda3994ed084de5f24bddc2fe3646bf5e85017978c1da49ed57cc1c7b1bb5a0f",
+    "checkpoints/predictor/ax_t1_128/best.pt": "80bc69f6d6b33699cad764da28c0032dec9028bbf527311098694e1866563eb5",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed0.pt": "07e189c397be1999709588afa9b2c533d3b19231f238f2fb7b0985c1e0072c67"
+  },
+  "script_sha256": "a0f57c3c8bb49232ef33f995d66197f4e4a84cc0e31a187e5375fe795ed904d9",
+  "draws": 10000,
+  "seed": 42,
+  "fit_split": "train",
+  "torch": "2.11.0+cu128"
+}

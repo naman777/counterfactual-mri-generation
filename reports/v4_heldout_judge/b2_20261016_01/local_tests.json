@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "cpu_only": true,
+  "gpu_or_modal_jobs_launched": false,
+  "synthetic_outputs_folder": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\tmp\\b2_cpu_preflight_1792156756129837400"
+}

@@ -1,0 +1,18 @@
+{
+  "reports/v22_duke_replication/replication_20261118_02/historical/paired_slices.csv": "de439e68ee9bc5d7ec7ffce387c713ab9ca7c024bf3699beddcd4ee5a675357f",
+  "reports/v4_heldout_judge/b2_local_20261016_01/regrade_old/per_slice.csv": "d5eee1b5baff1283d0480ec34ef4a53f8de6a07ed015a12bc63c61d66ddd5d0e",
+  "reports/v2_quickwins/regrade/regrade_per_example.csv": "897a71403f92bac320c121393ec5fec15dffd627dea9920b4f07c9043caff61e",
+  "reports/v2_quickwins/regrade_plain/regrade_per_example.csv": "faac847e4f4ad6a629573d9a1697d38b9fb063eb5df538773bcca0ccae71b9c4",
+  "reports/v4_heldout_judge/b2_local_20261016_01/regrade_b3/per_slice.csv": "de0b9854724c13cceba26e1b878b6d1abaad6482a685efb4d6b57c6a3817132b",
+  "reports/v4_diffusion/b1_20261016_01/remote/full/test/main_field_strength_t100_w5_s0/job.json": "8ae78a778fd783272297295c3a8f780a89c5a6624a2ca8e1c6dd0282623ad522",
+  "reports/v4_diffusion/b1_20261016_01/remote/full/test/main_field_strength_t100_w5_s0/metrics.csv": "6a179255ff49af04f006906e756b621fccdf92d383777d9d03ead8c41a975b80",
+  "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/complete.json": "4f9219ef5945e9ef47f7e1b62603682f3c5bca9f9736d8dda564d3b8eb82e902",
+  "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/per_slice.csv": "8db977cf85b11e686d53f95c996127b15bf4df74b0b9b7998e27936a50793ccd",
+  "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/complete.json": "f5b856027592b0c5c4c4ec0265a6e584fb430a130af5324e971d8958d3a04d39",
+  "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/per_slice.csv": "fa125f4cc03b67e9d8cb0a97bf79eb9555257828f5a6aa430f934f9283fff9a0",
+  "reports/v22_duke_replication/replication_20261118_02/historical/primary.json": "95f2908a71c2781a5bdcc39290e30acce101f60a636659de132f6cabc1e0f6c9",
+  "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/primary.json": "0c63cdd4a326f310a78eb51fe15973c4687bae2c9f5e2a6c3dbc674eb6a0174a",
+  "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/primary.json": "36b60ae21ebfb35dc69d81940eb23fddbfba4bc908d8bf26d94a9f1605d3d9a4",
+  "scripts/fresh_duke/replication_analysis.py": "ba1799cb809239ed9ed1b1d0135ff9e27e47ae37be927ca4c941eac843e34b36",
+  "scripts/fresh_duke/paired_stats.py": "4812f223d20affb4311d40f649c9f20f0eda0369c6f7f77e5e6a6b9883a0b932"
+}

@@ -1,0 +1,114 @@
+{
+  "all": {
+    "slices": 100,
+    "patients": 16,
+    "estimate": 0.8405257936507937,
+    "lo95": 0.7423084077380953,
+    "hi95": 0.9296875,
+    "original_predictor": {
+      "slices": 100,
+      "patients": 16,
+      "estimate": 0.9486607142857143,
+      "lo95": 0.8694196428571429,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 100,
+      "patients": 16,
+      "estimate": 0.10813492063492064,
+      "lo95": 0.03819444444444445,
+      "hi95": 0.18898809523809523
+    },
+    "agreement_counts": {
+      "both_hit": 9,
+      "original_only": 85,
+      "heldout_only": 0,
+      "neither": 6
+    },
+    "slice_weighted_difference": 0.85
+  },
+  "source_correct_both": {
+    "slices": 99,
+    "patients": 16,
+    "estimate": 0.8405257936507937,
+    "lo95": 0.7423084077380953,
+    "hi95": 0.9296875,
+    "original_predictor": {
+      "slices": 99,
+      "patients": 16,
+      "estimate": 0.9486607142857143,
+      "lo95": 0.8694196428571429,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 99,
+      "patients": 16,
+      "estimate": 0.10813492063492064,
+      "lo95": 0.03819444444444445,
+      "hi95": 0.18898809523809523
+    },
+    "agreement_counts": {
+      "both_hit": 9,
+      "original_only": 84,
+      "heldout_only": 0,
+      "neither": 6
+    },
+    "slice_weighted_difference": 0.8484848484848485
+  },
+  "1.5T_to_3.0T": {
+    "slices": 45,
+    "patients": 7,
+    "estimate": 0.8877551020408163,
+    "lo95": 0.7448979591836735,
+    "hi95": 1.0,
+    "original_predictor": {
+      "slices": 45,
+      "patients": 7,
+      "estimate": 1.0,
+      "lo95": 1.0,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 45,
+      "patients": 7,
+      "estimate": 0.11224489795918367,
+      "lo95": 0.0,
+      "hi95": 0.25510204081632654
+    },
+    "agreement_counts": {
+      "both_hit": 4,
+      "original_only": 41,
+      "heldout_only": 0,
+      "neither": 0
+    },
+    "slice_weighted_difference": 0.9111111111111111
+  },
+  "3.0T_to_1.5T": {
+    "slices": 55,
+    "patients": 9,
+    "estimate": 0.8037918871252204,
+    "lo95": 0.6754850088183422,
+    "hi95": 0.9197530864197532,
+    "original_predictor": {
+      "slices": 55,
+      "patients": 9,
+      "estimate": 0.9087301587301587,
+      "lo95": 0.7817460317460319,
+      "hi95": 1.0
+    },
+    "heldout_orientation_robust_seed0": {
+      "slices": 55,
+      "patients": 9,
+      "estimate": 0.10493827160493827,
+      "lo95": 0.027777777777777776,
+      "hi95": 0.19444444444444442
+    },
+    "agreement_counts": {
+      "both_hit": 5,
+      "original_only": 44,
+      "heldout_only": 0,
+      "neither": 6
+    },
+    "slice_weighted_difference": 0.8
+  }
+}

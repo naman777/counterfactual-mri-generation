@@ -1,0 +1,13 @@
+manufacturer,field_strength,role,patients,instances,catalogue_MB
+GE,1.5T,initial,15,1014,369.510252
+GE,1.5T,reserve,5,357,152.176682
+GE,1.5T,unreleased,148,10218,4035.397894
+GE,3.0T,initial,15,908,478.075374
+GE,3.0T,reserve,5,299,132.26578
+GE,3.0T,unreleased,202,12247,6448.169066
+Siemens,1.5T,initial,15,929,198.944728
+Siemens,1.5T,reserve,5,280,63.199162
+Siemens,1.5T,unreleased,90,5660,1216.545662
+Siemens,3.0T,initial,15,870,145.471582
+Siemens,3.0T,reserve,5,275,50.911766
+Siemens,3.0T,unreleased,6,345,78.272958

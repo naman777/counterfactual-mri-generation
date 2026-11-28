@@ -1,0 +1,140 @@
+{
+  "checkpoints_sha256": {
+    "checkpoints/diffusion/ax_t1_128/latest.pt": "7ddfca28f0ba631b6bb4b34f95ea4f3db1c047c7cb2babeb46fdd2d078042bc7",
+    "checkpoints/diffusion/ax_t1_128_v4/b1_20261016_01/selected_epoch_0110.pt": "4a458821c9dc6f2234846d284ace5d75a16160d292d1205c5aca569aac8a40e4",
+    "checkpoints/predictor/ax_t1_128/best.pt": "80bc69f6d6b33699cad764da28c0032dec9028bbf527311098694e1866563eb5",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed0.pt": "07e189c397be1999709588afa9b2c533d3b19231f238f2fb7b0985c1e0072c67",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed1.pt": "bdfbb321f7065e898d2fa6df89d0c1f6f80dc9a6e071bc91facb5f494015f3a1",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed2.pt": "cdd2e2fbd87d8ac2dfe77ed5aa7e4ac1696d18a60ac0bd4be4b363d70d167db1",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed0.pt": "7950638d8863b0497829f7267c2fd12c5b6fc121bc97e005ae5d3bd88af79844",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed1.pt": "baa4b9eeb3948fa9b5b5f50cae7c309684e360539ec7487bacf8fb9249eb2e5f",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed2.pt": "f806591c754dec28dc0f500c49aa5e702655d3a4aa49fb38fef3f25c9137f5a8",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed0/judge_heldout_resnet18_seed0.pt": "a7542c07b05f903f6d1346257c86cea2f833b49e6433188b4c37f9404b8d15c5",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed1/judge_heldout_resnet18_seed1.pt": "ad88d809012ecad662872b8dbb6a1087f8347444df521cc98d641ef5b7a11cb7",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed2/judge_heldout_resnet18_seed2.pt": "6d7f0de931a2d3906471d389f8902b82fb67f3f4586503aacc379114bf55325c",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed0/judge_heldout_resnet18_seed0.pt": "1c28f1a1cf6b94b050b8b6d536e5c4905ee720e159cf5388f81b96a147f89386",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed1/judge_heldout_resnet18_seed1.pt": "d58302a8171d347ecf0f312332d39350c182b7d7e30256950636f187c3e7f3c7",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed2/judge_heldout_resnet18_seed2.pt": "e2f3125bd0e30d39af5ecd948ca56b7d2e388863d1f4bffafc6249f00848bc88",
+    "reports/v26_assessor_controls/cnn_seed0_20261119_01/training/judge_heldout_smallcnn_seed0.pt": "fb9e37da5f93f01f566d4ca950a7c476e7b5fc5fa92c6f771782b2a1e5de75dc"
+  },
+  "generator_config_from_checkpoints": {
+    "10": {
+      "condition": {
+        "num_manufacturers": 2,
+        "num_field_strengths": 2,
+        "manufacturer_embedding_dim": 32,
+        "field_strength_embedding_dim": 32,
+        "echo_embedding_dim": 32,
+        "condition_dim": 128,
+        "condition_dropout_prob": 0.1
+      },
+      "model": {
+        "in_channels": 1,
+        "out_channels": 1,
+        "base_channels": 64,
+        "channel_multipliers": [
+          1,
+          2,
+          4
+        ],
+        "time_embedding_dim": 128,
+        "dropout": 0.1
+      },
+      "diffusion": {
+        "num_train_timesteps": 1000,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "beta_end": 0.02,
+        "prediction_type": "epsilon"
+      },
+      "training": {
+        "device": "cuda",
+        "epochs": 10,
+        "batch_size": 4,
+        "learning_rate": 0.0001,
+        "weight_decay": 1e-05,
+        "grad_clip_norm": 1.0,
+        "mixed_precision": true,
+        "save_every_epochs": 5
+      }
+    },
+    "110": {
+      "condition": {
+        "num_manufacturers": 2,
+        "num_field_strengths": 2,
+        "manufacturer_embedding_dim": 32,
+        "field_strength_embedding_dim": 32,
+        "echo_embedding_dim": 32,
+        "condition_dim": 128,
+        "condition_dropout_prob": 0.1
+      },
+      "model": {
+        "in_channels": 1,
+        "out_channels": 1,
+        "base_channels": 64,
+        "channel_multipliers": [
+          1,
+          2,
+          4
+        ],
+        "time_embedding_dim": 128,
+        "dropout": 0.1
+      },
+      "diffusion": {
+        "num_train_timesteps": 1000,
+        "beta_schedule": "linear",
+        "beta_start": 0.0001,
+        "beta_end": 0.02,
+        "prediction_type": "epsilon"
+      },
+      "training": {
+        "device": "cuda",
+        "epochs": 200,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "weight_decay": 1e-05,
+        "grad_clip_norm": 1.0,
+        "mixed_precision": true,
+        "save_every_epochs": 10,
+        "ema_decay": 0.999
+      }
+    }
+  },
+  "original_predictor_training_receipt": {
+    "data": {
+      "train_csv": "data/processed/ax_t1_128/splits/train.csv",
+      "val_csv": "data/processed/ax_t1_128/splits/val.csv",
+      "test_csv": "data/processed/ax_t1_128/splits/test.csv",
+      "image_size": 128,
+      "num_workers": 0
+    },
+    "model": {
+      "backbone": "small_cnn",
+      "in_channels": 1,
+      "num_manufacturers": 2,
+      "num_field_strengths": 2,
+      "feature_dim": 256,
+      "dropout": 0.2
+    },
+    "training": {
+      "batch_size": 32,
+      "epochs": 30,
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "seed": 42,
+      "device": "cuda",
+      "echo_loss_weight": 0.5,
+      "use_class_weights": true,
+      "augment_train": true
+    },
+    "outputs": {
+      "checkpoint_dir": "checkpoints/predictor/ax_t1_128",
+      "report_dir": "reports/predictor/ax_t1_128"
+    }
+  },
+  "recomputed_summary_rows": 120,
+  "prediction_rows": 3000,
+  "dyads": 30,
+  "assay_protocol_sha256": "ac57def15949b6c4b69961b1b0ca59c0f252e703d1f90b9566ce3d90f0f1d625",
+  "reciprocal_hard_decisions_verified": true
+}

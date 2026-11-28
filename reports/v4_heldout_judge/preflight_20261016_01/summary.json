@@ -1,0 +1,22 @@
+{
+  "run_id": "preflight_20261016_01",
+  "downloaded": false,
+  "cloud_jobs_launched": false,
+  "original_patients_excluded": 103,
+  "local_unused_patients": 20,
+  "local_unused_exact_ax_t1_slices": 0,
+  "catalog_exact_ax_t1_additional_patients": 598,
+  "eligible_additional_patients": 597,
+  "clinical_field_encoding_agreement_original": 103,
+  "selected_patients": 64,
+  "train_patients": 48,
+  "validation_patients": 16,
+  "instances_before_preprocessing": 3981,
+  "catalog_size_MB": 1241.0384480000002,
+  "catalog_size_decimal_GB": 1.2410384480000003,
+  "catalog_size_provenance": "IDC cached v23 catalogue series_size_MB, an estimate; actual transfer may differ",
+  "download_plan_sha256": "fe6976bb2975bc30b7e0acc711ffe384b6275adfc43c62e0c76c062963d9cf06",
+  "clinical_endpoint_selected": null,
+  "clinical_utility_established": false,
+  "local_volumetric_mask_files_found": 0
+}

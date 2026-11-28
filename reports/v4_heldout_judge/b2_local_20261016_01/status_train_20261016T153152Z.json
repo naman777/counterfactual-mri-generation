@@ -1,0 +1,15 @@
+{
+  "stage": "train",
+  "results": {
+    "test": {
+      "complete": true,
+      "output": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\b2_local_20261016_01\\test_accuracy"
+    },
+    "old_regrade": {
+      "complete": true,
+      "sets": 13,
+      "output": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\b2_local_20261016_01\\regrade_old"
+    }
+  },
+  "paper_integration_complete": false
+}

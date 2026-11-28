@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "local_checks": 9,
+  "gpu_jobs_launched": false,
+  "cloud_upload_done": false,
+  "controller_cap_proposed_usd": 4.75,
+  "total_cap_proposed_usd": 5.0,
+  "worker_upper_reservation_usd": 0.41037552,
+  "nine_worker_reservations_plus_controller_and_setup_usd": 4.16955144,
+  "source_snapshot_sha256": "fc9fbf207fe90ac299b54cf3f1219613d19feff42278ca2b6ef8277686818fb5",
+  "input_manifest_sha256": "7b1762fefa7cbdd0a5d10612730c32aab8803171a61338c8c8d2c5342c78a0ac",
+  "protocol_sha256": "a45741a2f320231959681e497c413c821a2a5e21b5f61adf5e5411a8ad76f6f8",
+  "approval_still_required": true
+}

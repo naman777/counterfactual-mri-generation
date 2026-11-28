@@ -1,0 +1,51 @@
+{
+  "status": "target_met",
+  "counts": {
+    "GE 1.5T": 15,
+    "GE 3.0T": 15,
+    "Siemens 1.5T": 15,
+    "Siemens 3.0T": 15
+  },
+  "total_slices": 300,
+  "dicom_bytes": 1192001936,
+  "preprocessing": {
+    "max_axial_tilt_deg": 15,
+    "direction_tolerance": 0.0001,
+    "spacing_relative_tolerance": 0.1,
+    "spacing_absolute_tolerance_mm": 0.2,
+    "image_size": 128,
+    "percentiles": [
+      1,
+      99
+    ],
+    "foreground_pixel_threshold": 0.05,
+    "min_foreground_fraction": 0.01,
+    "slice_selection": "Remove first and last physical slices. Choose the midpoints of up to five equal rank bins.",
+    "resize_backend": "OpenCV 4.10.0 INTER_AREA",
+    "numpy": "2.5.3",
+    "pydicom": "3.0.2"
+  },
+  "source_echo_stats": {
+    "min": 7.88,
+    "max": 12.272,
+    "mean": 9.918987254130606,
+    "std": 1.1539488503907616,
+    "normalization": "min_max",
+    "formula": "echo_time_norm = (echo_time - min) / (max - min)"
+  },
+  "plan_run": "plan_20261118_02",
+  "order_sha256": "84803b8dfe97db1781aba98fe5e7a9ea7db8a934c2eefe457eb6de5d32cf06bd",
+  "frozen_code_and_maps": {
+    "scripts/fresh_duke/plan.py": "f86b2f83848a4f415cfefa7b3ad12a4d0403368f9a2eb37012cddb0b01d6b511",
+    "scripts/fresh_duke/acquire.py": "afdc3c84829630b4844da99ba28d6b33c81242759887e8bd896b96f3038ad52c",
+    "src/data/preprocess.py": "2bdb77560b2fd1c401683721e4b9746e1552b46fbcf4a5eacddf41152df443bd",
+    "data/processed/ax_t1_128/label_maps/echo_time_stats.json": "a9a323c7546afeda44c16bd544b811543f40ff7eb9dd5085c6ee11d096a38f50",
+    "data/processed/ax_t1_128/label_maps/field_strength_to_id.json": "71517831413fd0f942224563ca2299862db896dc1f3397177bccbf0c3d8cf3b7",
+    "data/processed/ax_t1_128/label_maps/manufacturer_to_id.json": "acaa025635a11de4d4c6301f0d6acc5b3bb3cef6b7252ba5c70c0e3515288c8f"
+  },
+  "files": {
+    "attempts.jsonl": "527901eec2a025042bbf378ab69a459a2c0f69e953be36a1625aee801c39b27e",
+    "dicom_inventory.csv": "6245bd45b7f8b41dc410b5e7ee4343fe744e985c818ba171e03cd4b4f0f7db40",
+    "slice_manifest.csv": "16113996193c708ff3889c35ab9df90bc391e5bdddf0d1254befd6a67153c711"
+  }
+}

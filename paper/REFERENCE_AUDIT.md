@@ -1,0 +1,28 @@
+# Reference audit for the final paper
+
+The mentor asked that every reference be checked by hand in Google Scholar by an author, not with an LLM. That author check is still open for all 12 entries: paste the title (or click the Scholar link), compare authors, year, venue, volume and pages with `references.tex`, then put your initials and the date in the last column.
+
+On 28 November 2026 Claude tried Google Scholar in the in-app browser. Google returned an "unusual traffic" CAPTCHA page (HTTP 429), and Claude does not solve CAPTCHAs, so no Scholar result was recorded. As a preliminary check, Claude compared each entry with its DOI or publisher record instead. All 10 records it could reach match the bibliography. This does not replace the author's Scholar check.
+
+| Key | Exact title (Scholar link) | Record checked by Claude, 28 Nov | Result | Author initials and date (Scholar) |
+|---|---|---|---|---|
+| saha2018 | [A machine learning approach to radiogenomics of breast cancer: a study of 922 subjects and 529 DCE-MRI features](https://scholar.google.com/scholar?q=%22A%20machine%20learning%20approach%20to%20radiogenomics%20of%20breast%20cancer%3A%20a%20study%20of%20922%20subjects%20and%20529%20DCE-MRI%20features%22) | Crossref, DOI 10.1038/s41416-018-0185-8 | Match: 7 authors, Br. J. Cancer 119(4):508–516, 2018 | Pending |
+| konz2024 | [Reverse Engineering Breast MRIs: Predicting Acquisition Parameters Directly from Images](https://scholar.google.com/scholar?q=%22Reverse%20Engineering%20Breast%20MRIs%3A%20Predicting%20Acquisition%20Parameters%20Directly%20from%20Images%22) | PMLR v227 page | Match: Konz, Mazurowski; MIDL; pp. 829–845; 2024 | Pending |
+| ren2021 | [Segmentation-Renormalized Deep Feature Modulation for Unpaired Image Harmonization](https://scholar.google.com/scholar?q=%22Segmentation-Renormalized%20Deep%20Feature%20Modulation%20for%20Unpaired%20Image%20Harmonization%22) | Crossref, DOI 10.1109/TMI.2021.3059726 | Match: 4 authors, IEEE TMI 40(6):1519–1530, 2021 | Pending |
+| wu2025 | [Unpaired Multi-site Brain MRI Harmonization with Image Style-Guided Latent Diffusion](https://scholar.google.com/scholar?q=%22Unpaired%20Multi-site%20Brain%20MRI%20Harmonization%20with%20Image%20Style-Guided%20Latent%20Diffusion%22) | Crossref DOI and Springer book page | Match: 5 authors, pp. 683–693, LNCS volume 15962; online 2025, print 2026 | Pending |
+| caldera2026 | [Scanner-agnostic MRI harmonization via SSIM-guided disentanglement](https://scholar.google.com/scholar?q=%22Scanner-agnostic%20MRI%20harmonization%20via%20SSIM-guided%20disentanglement%22) | Crossref, DOI 10.3389/frai.2026.1813948 | Match: Caldera, Cavinato, Ieva plus a group author; Front. Artif. Intell. vol 9, art. 1813948, 2026 | Pending |
+| morao2026 | [Data Augmentation for Medical Imaging: Counterfactual Simulation of Acquisition Parameters via Conditional Diffusion Model](https://scholar.google.com/scholar?q=%22Data%20Augmentation%20for%20Medical%20Imaging%3A%20Counterfactual%20Simulation%20of%20Acquisition%20Parameters%20via%20Conditional%20Diffusion%20Model%22) | PMLR v301 page | Match: 6 authors, MIDL 2025 (8th MIDL), pp. 1164–1180, published 2026 | Pending |
+| ho2020 | [Denoising Diffusion Probabilistic Models](https://scholar.google.com/scholar?q=%22Denoising%20Diffusion%20Probabilistic%20Models%22) | NeurIPS proceedings page | Match: Ho, Jain, Abbeel; vol 33; pp. 6840–6851; 2020 | Pending |
+| meng2022 | [SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations](https://scholar.google.com/scholar?q=%22SDEdit%3A%20Guided%20Image%20Synthesis%20and%20Editing%20with%20Stochastic%20Differential%20Equations%22) | Not checked | OpenReview, DBLP and Semantic Scholar all returned bot checks or rate limits. Authors must check by hand | Pending |
+| ho2021 | [Classifier-Free Diffusion Guidance](https://scholar.google.com/scholar?q=%22Classifier-Free%20Diffusion%20Guidance%22) | Not checked | Same blocks as above. Also confirm the mentor accepts a NeurIPS workshop paper | Pending |
+| wang2004 | [Image Quality Assessment: From Error Visibility to Structural Similarity](https://scholar.google.com/scholar?q=%22Image%20Quality%20Assessment%3A%20From%20Error%20Visibility%20to%20Structural%20Similarity%22) | Crossref, DOI 10.1109/TIP.2003.819861 | Match: 4 authors, IEEE TIP 13(4):600–612, 2004 | Pending |
+| warrington2025 | [A multi-site, multi-modal travelling-heads resource for brain MRI harmonisation](https://scholar.google.com/scholar?q=%22A%20multi-site%2C%20multi-modal%20travelling-heads%20resource%20for%20brain%20MRI%20harmonisation%22) | Crossref, DOI 10.1038/s41597-025-04822-2 | Match: Warrington first of 12 authors, Sci. Data vol 12, art. 609, 2025 | Pending |
+| duke2021 | [Dynamic contrast-enhanced magnetic resonance images of breast cancer patients with tumor locations](https://scholar.google.com/scholar?q=%22Dynamic%20contrast-enhanced%20magnetic%20resonance%20images%20of%20breast%20cancer%20patients%20with%20tumor%20locations%22) | DataCite, DOI 10.7937/TCIA.e3sv-re93 | Match: 9 creators, The Cancer Imaging Archive, 2021, dataset | Pending |
+
+## Notes for the author check
+
+- `ho2021` cites the NeurIPS 2021 workshop version, the only non-archival venue in the list. The mentor said not to use arXiv preprints. Ask him whether a workshop paper is acceptable.
+- `wu2025` and `morao2026` were presented in 2025 but are cited with their 2026 proceedings year. That follows Springer's and PMLR's own records.
+- `caldera2026` has a consortium co-author (Alzheimer's Disease Neuroimaging Initiative); the bibliography names it after the three individual authors.
+- Every one of the 12 keys is cited in the text of `paper.tex`.
+

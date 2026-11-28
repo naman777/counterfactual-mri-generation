@@ -1,0 +1,130 @@
+{
+  "input_sha256": "6f0e0966dd487d78de8ce99da3982336894eca3edadbea9e575adc79b276a682",
+  "files_sha256": {
+    "scripts/fresh_duke/replication.py": "9dee39098e8c623a860354e82090e3f77264c6ce3f94baf985873f3b236ed5eb",
+    "scripts/fresh_duke/paired_stats.py": "4812f223d20affb4311d40f649c9f20f0eda0369c6f7f77e5e6a6b9883a0b932",
+    "data/processed/ax_t1_128/splits/train.csv": "b72b9470274dc481084152bf75b06e1a6811a24fe111eb08cb27b9300ecad724",
+    "data/processed/ax_t1_128/splits/test.csv": "7cdea36d0d5804a34c2dcc3685b15f4bb85c01c999e83cdfabcc58895e92651c",
+    "reports/v21_fresh_duke/acquisition_20261118_02/lock.json": "d0a339612ef1ab8fc736db8ec99ce072eba207966de3f83259eadb938287eeb7",
+    "reports/v21_fresh_duke/acquisition_20261118_02/slice_manifest.csv": "16113996193c708ff3889c35ab9df90bc391e5bdddf0d1254befd6a67153c711",
+    "reports/v21_fresh_duke/verification_20261118_02/verified.json": "7cd97a332c2a36fcd934931d73894aea0f7ea5bb5f7add9c01026cff2351c376",
+    "reports/v2_quickwins/fs_t100_w5/field_strength/field_strength_results.csv": "f279c115eeb81ecfd1229b666aecdad8382ffd60fc464f05dce41da603df29b9",
+    "reports/v4_heldout_judge/b2_local_20261016_01/regrade_old/per_slice.csv": "d5eee1b5baff1283d0480ec34ef4a53f8de6a07ed015a12bc63c61d66ddd5d0e",
+    "reports/v4_heldout_judge/b2_local_20261016_01/frozen_checkpoints.json": "a8ea5b0bad57fb68fa2f6bdb12dc3b87ca46ccaba5e5b61c8e6cb45531e728a5",
+    "reports/v4_heldout_judge/b2_local_20261016_01/inputs/old_sets.json": "6e3f28ca5724b11ce2637583cf66434beb0fb686dcc2625581a66ddf7d7764a8",
+    "reports/v4_diffusion/b1_20261016_01/inputs/manifest.json": "e26556d3fe7fce688e680f70ff3c74e0416a2b30ea1086060600ca1689f859b4",
+    "scripts/v4_convergence/core.py": "772597141f37f05e6d13c9b66e24a425c4bb105591d4d641ca3af3930cda2ee2",
+    "scripts/v2_quickwins/judge_model.py": "77724aa2b018599785c7d19fe7547fa2eafb9d44ba49d4f8675b8f7477b808da",
+    "src/inference/baselines.py": "33a649e752a9983aeb1dde581b4a01113e9778149b966a536da3b8aa777cf284",
+    "src/models/diffusion_unet.py": "eb07f77093d905068a4a39b21d9df55d996cc928bdb3ea2ce59d122c8b4e8f3e",
+    "src/models/conditioning.py": "d18794634e5d99c0130e93af20c388f765f4bde98222e1067a58d624d6adbac4",
+    "src/models/ddpm_scheduler.py": "28f777f6bd6160ea3a05a952ae20149c1504694c8620da8697b6e78db1b2c6c9",
+    "src/models/predictor.py": "a6c7cf393fd73452d017f4919cbb5bb634538f313637c0c85cb4322f8cb13fd8",
+    "checkpoints/predictor/ax_t1_128/best.pt": "80bc69f6d6b33699cad764da28c0032dec9028bbf527311098694e1866563eb5",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed0.pt": "07e189c397be1999709588afa9b2c533d3b19231f238f2fb7b0985c1e0072c67",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed1.pt": "bdfbb321f7065e898d2fa6df89d0c1f6f80dc9a6e071bc91facb5f494015f3a1",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_seed2.pt": "cdd2e2fbd87d8ac2dfe77ed5aa7e4ac1696d18a60ac0bd4be4b363d70d167db1",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed0.pt": "7950638d8863b0497829f7267c2fd12c5b6fc121bc97e005ae5d3bd88af79844",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed1.pt": "baa4b9eeb3948fa9b5b5f50cae7c309684e360539ec7487bacf8fb9249eb2e5f",
+    "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed2.pt": "f806591c754dec28dc0f500c49aa5e702655d3a4aa49fb38fef3f25c9137f5a8",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed0/judge_heldout_resnet18_seed0.pt": "a7542c07b05f903f6d1346257c86cea2f833b49e6433188b4c37f9404b8d15c5",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed1/judge_heldout_resnet18_seed1.pt": "ad88d809012ecad662872b8dbb6a1087f8347444df521cc98d641ef5b7a11cb7",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed2/judge_heldout_resnet18_seed2.pt": "6d7f0de931a2d3906471d389f8902b82fb67f3f4586503aacc379114bf55325c",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed0/judge_heldout_resnet18_seed0.pt": "1c28f1a1cf6b94b050b8b6d536e5c4905ee720e159cf5388f81b96a147f89386",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed1/judge_heldout_resnet18_seed1.pt": "d58302a8171d347ecf0f312332d39350c182b7d7e30256950636f187c3e7f3c7",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed2/judge_heldout_resnet18_seed2.pt": "e2f3125bd0e30d39af5ecd948ca56b7d2e388863d1f4bffafc6249f00848bc88",
+    "checkpoints/diffusion/ax_t1_128/latest.pt": "7ddfca28f0ba631b6bb4b34f95ea4f3db1c047c7cb2babeb46fdd2d078042bc7",
+    "checkpoints/diffusion/ax_t1_128_v4/b1_20261016_01/selected_epoch_0110.pt": "4a458821c9dc6f2234846d284ace5d75a16160d292d1205c5aca569aac8a40e4"
+  },
+  "checkpoints": {
+    "10": "checkpoints/diffusion/ax_t1_128/latest.pt",
+    "110": "checkpoints/diffusion/ax_t1_128_v4/b1_20261016_01/selected_epoch_0110.pt"
+  },
+  "judges": {
+    "original_predictor": "checkpoints/predictor/ax_t1_128/best.pt",
+    "training_robust_seed0": "reports/v2_quickwins/robust_judge/judge_resnet18_seed0.pt",
+    "training_robust_seed1": "reports/v2_quickwins/robust_judge/judge_resnet18_seed1.pt",
+    "training_robust_seed2": "reports/v2_quickwins/robust_judge/judge_resnet18_seed2.pt",
+    "training_flip_only_seed0": "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed0.pt",
+    "training_flip_only_seed1": "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed1.pt",
+    "training_flip_only_seed2": "reports/v2_quickwins/robust_judge/judge_resnet18_plain_seed2.pt",
+    "heldout_orientation_robust_seed0": "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed0/judge_heldout_resnet18_seed0.pt",
+    "heldout_orientation_robust_seed1": "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed1/judge_heldout_resnet18_seed1.pt",
+    "heldout_orientation_robust_seed2": "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed2/judge_heldout_resnet18_seed2.pt",
+    "heldout_legacy_comparison_seed0": "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed0/judge_heldout_resnet18_seed0.pt",
+    "heldout_legacy_comparison_seed1": "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed1/judge_heldout_resnet18_seed1.pt",
+    "heldout_legacy_comparison_seed2": "reports/v4_heldout_judge/b2_local_20261016_01/training/legacy_comparison_seed2/judge_heldout_resnet18_seed2.pt"
+  },
+  "primary_judges": [
+    "original_predictor",
+    "heldout_orientation_robust_seed0"
+  ],
+  "primary": {
+    "epoch": 10,
+    "axis": "field_strength",
+    "t": 100,
+    "w": 5,
+    "estimate": "mean across patients of within-patient mean paired hit differences",
+    "direction": "flip source field strength; preserve manufacturer and source EchoTime",
+    "sensitivity": "both primary judges correct on the same native source slice"
+  },
+  "field_strength_epochs": [
+    10,
+    110
+  ],
+  "real_transforms": [
+    "native",
+    "vertical_flip"
+  ],
+  "generated_controls": [
+    "target",
+    "source_label_null",
+    "unconditional_w0"
+  ],
+  "static_controls": [
+    "identity",
+    "gaussian_noise",
+    "train_histogram"
+  ],
+  "gaussian_sigma": 0.03,
+  "histogram_design": "one original training slice of each respective target class, fixed SHA256; numpy RNG 42",
+  "control_hit_definition": "count each control against the requested opposite label; retain source agreement too",
+  "seed": "42 + zero-based position ordered by patient ID then physical slice index; shared for all sampler arms and epochs",
+  "resampling": {
+    "seed": 42,
+    "draws": 10000,
+    "historical": "patient percentile bootstrap without strata",
+    "fresh": "resample patients separately within fixed manufacturer \u00d7 source field-strength strata"
+  },
+  "sampler": {
+    "t": 100,
+    "cfg": 5,
+    "batch": 8,
+    "torch": "2.11.0+cu128",
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cudnn_tf32": true,
+    "matmul_tf32": false
+  },
+  "historical_smoke": {
+    "archive_decisions": "all 100 paired decisions from both primary judges must agree",
+    "generation_examples": "first archived slice in each direction",
+    "max_pixel_tolerance": 0.0005,
+    "generated_decisions": "both primary judges must keep the same hard decisions"
+  },
+  "minimum": {
+    "patients": 44,
+    "per_cell": 11
+  },
+  "retry": "one unchanged retry for a failed generation batch; retain each failed arm/range and exception",
+  "primary_completeness": "Report observed paired slices; full cohort required for a complete confirmatory run",
+  "optional_manufacturer": {
+    "epoch": 10,
+    "t": 300,
+    "w": 5,
+    "arms": [
+      "target",
+      "source_label_null"
+    ],
+    "after_field_strength": true
+  }
+}

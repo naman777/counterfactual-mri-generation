@@ -1,0 +1,5 @@
+cohort,manufacturer_label,column_y_sign,patients,slices
+heldout,0,negative,32,2011
+heldout,1,positive,32,1970
+original,0,negative,77,4837
+original,1,positive,26,1518

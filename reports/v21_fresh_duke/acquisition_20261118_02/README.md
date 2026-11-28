@@ -1,0 +1,1 @@
+Produced by `python -m scripts.fresh_duke.acquire`. attempts.jsonl records retrieval, QC and exclusions. dicom_inventory.csv records verified instance identity, order and SHA-256. slice_manifest.csv and images/ record the frozen arrays and source EchoTime. lock.json records counts, profile, and content hashes. The lock exists only after data verification finishes.

@@ -1,0 +1,1 @@
+Produced by `python -m scripts.fresh_duke.verify_replication --run-id replication_20261118_02 --verification-id verification_20261119_01`. verified.json checks complete coverage, hashes, exact static-control replay, both primary judges' probabilities, hard decisions and paired bootstrap.

@@ -1,0 +1,55 @@
+{
+  "run_id": "b2_20261016_01",
+  "status": "prepared_no_cloud_launch",
+  "b1_run_id": "b1_20261016_01",
+  "b1_remote_root": "/data/v4_convergence/b1_20261016_01",
+  "original_pack_sha256": "b2fc188e58ec6fea9f04957f498247ac5a311feb2f7a881dedc214fd6cca180e",
+  "new_pack_sha256": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "families": [
+    "orientation_robust",
+    "legacy_comparison"
+  ],
+  "primary_augmentation": "original robust recipe plus independently sampled vertical flip p=0.5",
+  "selection": "earliest best mean clean/noise03 validation slice balanced accuracy across the two heads; new 16-patient validation only",
+  "test": "all 934 original test slices; clean, noise03, horizontal/vertical flip and 180 rotation; no label changes",
+  "validity_flags": {
+    "new_val_clean_head_bacc_at_least": 0.8,
+    "max_new_val_orientation_bacc_drop": 0.05,
+    "purpose": "descriptive flags only, never exclude judges or tune checkpoints using original test outcomes"
+  },
+  "regrade": "all saved original diffusion/baseline sets and every completed B1/B3 test job; retain all judges, report validity flags",
+  "bootstrap": {
+    "n": 10000,
+    "seed": 42,
+    "methods": [
+      "slice",
+      "patient-cluster"
+    ],
+    "boundary_note": "degenerate bootstrap intervals at all-zero/all-one are supplemented by Wilson slice intervals; not certainty"
+  },
+  "execution": {
+    "gpu": "A10G",
+    "max_containers": 1,
+    "one_app_at_a_time": true,
+    "worker_timeout_seconds": 900,
+    "startup_allowance_seconds": 30,
+    "safety_margin": 1.2,
+    "suggested_total_allowance_usd": 5.0,
+    "controller_allocation_usd": 4.75,
+    "setup_reserve_usd": 0.25,
+    "pricing_source": "https://modal.com/pricing",
+    "gpu_per_second": 0.000306,
+    "cpu_core_per_second": 1.31e-05,
+    "memory_gib_per_second": 2.22e-06
+  },
+  "permissions": {
+    "data_download_and_preprocessing_approved": true,
+    "additional_cloud_allowance_approved": false
+  }
+}

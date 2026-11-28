@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "cohort_training_run": false,
+  "cloud_job_launched": false,
+  "pack_sha256": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8",
+  "complete_preprocessing_receipt": true,
+  "original_split_and_maps_unchanged": true,
+  "original_103_patients_excluded": true,
+  "new_train_val_patients_disjoint": true,
+  "train_patients": 48,
+  "val_patients": 16,
+  "train_slices": 2981,
+  "val_slices": 1000,
+  "pack_float32_range_and_labels_valid": true,
+  "pack_contains_original_test_images": false,
+  "source_snapshot_sha256": "0c81ec6431dc98842c20e516f290457013f678fa71e5105ee32c5bdc7492c741",
+  "python": "3.12.4",
+  "numpy": "2.5.3",
+  "torch": "2.11.0+cu128"
+}

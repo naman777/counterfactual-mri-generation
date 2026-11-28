@@ -1,0 +1,11 @@
+{
+  "plan": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\preflight_20261016_01\\download_plan.csv",
+  "plan_sha256": "fe6976bb2975bc30b7e0acc711ffe384b6275adfc43c62e0c76c062963d9cf06",
+  "max_decimal_GB": 1.5,
+  "started_utc": "2026-10-16T12:36:08.258848+00:00",
+  "raw_folder": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\raw\\duke_breast_cancer_mri_heldout\\preflight_20261016_01",
+  "complete": false,
+  "error": "ValueError('Breast_MRI_331: expected 66 DICOM instances, found 61')",
+  "finished_utc": "2026-10-16T12:44:18.686644+00:00",
+  "bytes_on_disk": 364251572
+}

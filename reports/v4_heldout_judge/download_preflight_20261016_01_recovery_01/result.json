@@ -1,0 +1,13 @@
+{
+  "plan_sha256": "fe6976bb2975bc30b7e0acc711ffe384b6275adfc43c62e0c76c062963d9cf06",
+  "raw_folder": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\raw\\duke_breast_cancer_mri_heldout\\preflight_20261016_01",
+  "previous_failure_receipt": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\download_preflight_20261016_01\\result.json",
+  "max_decimal_GB": 1.5,
+  "source_bucket_location": "gcs",
+  "started_utc": "2026-10-16T12:45:37.789964+00:00",
+  "complete": true,
+  "instances_verified": 3981,
+  "preexisting_files_unchanged": true,
+  "bytes_on_disk": 1241038448,
+  "finished_utc": "2026-10-16T12:51:50.370816+00:00"
+}

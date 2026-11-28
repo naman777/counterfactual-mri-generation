@@ -1,0 +1,11 @@
+{
+  "previous_acquisition": "acquisition_20261118_01",
+  "acquisition": "acquisition_20261118_02",
+  "plan": "plan_20261118_02",
+  "approved_byte_cap": 1800000000,
+  "bytes_present_at_start": 230768454,
+  "max_prefetch_series": 5,
+  "parallel_object_requests": 24,
+  "complete": true,
+  "accounted_bytes": 1192198544
+}

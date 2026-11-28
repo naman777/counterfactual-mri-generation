@@ -1,0 +1,5 @@
+# Paired field-strength analysis
+
+Produced by `python -m scripts.fresh_duke.replication_analysis`. inputs.json fingerprints the archived grades, fresh grades, reproduced estimates and analysis code. Existing locked estimates and agreement counts were checked from the saved hard decisions. No generation or grading was rerun.
+
+paired_summary.csv gives the four agreement counts, slice and patient denominators, patient-weighted hit rates and differences with 95% percentile intervals, slice-weighted differences and leave-one-out ranges. Each comparison uses the original predictor and one named judge on identical saved targets. leave_one_out.csv gives all patient omissions and shifts. direction_contrasts.csv compares the 1.5-to-3.0 T gap with the reverse-direction gap, with a descriptive 95% interval. Historical resampling is unstratified and fresh resampling preserves scanner cells. For leave-one-out estimates we average the retained patients equally. Direction contrasts, non-primary judges and epoch 110 are descriptive.

@@ -1,0 +1,1 @@
+System-Python parity check: one original TRAIN slice per vendor/field cell was reprocessed in memory using the exact shared read/rescale/percentile/resize functions used by scripts/v4_heldout/preprocess.py, and compared to its saved original array. checks.json records source IDs and differences. No original file was written and no test outcomes were inspected.

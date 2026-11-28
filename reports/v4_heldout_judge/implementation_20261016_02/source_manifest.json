@@ -1,0 +1,77 @@
+[
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\audit.py",
+    "sha256": "fe7cbe59a989f842360f7bd3d1af92e8bcb838f785538ca9907d8d46bc3511cc",
+    "bytes": 14554
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\audit_masks.py",
+    "sha256": "cd802d6c7639f637b2e275e3c8ea3514f077ce47a6bd0a4773d1aab447599d74",
+    "bytes": 6427
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\audit_orientation.py",
+    "sha256": "8c28ab8dfec6a23ed0da60c005d21b8e2d32000e1a2fd925991607f6daefbd37",
+    "bytes": 6386
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\download.py",
+    "sha256": "640e359bcd9aac417d028f3634b124c12888346c284a0bc00efe8d0d7a5ebd0a",
+    "bytes": 6300
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\finalize.py",
+    "sha256": "39bc22a20f891e8a8584f1d1cee2d4a8393058a4d2dba7eeb9f829043a319e82",
+    "bytes": 7039
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\preprocess.py",
+    "sha256": "9aeb7be757c6b8b3414db3f1408e7604cd32f5f9ffc70c9f0449bb41b64d1fa5",
+    "bytes": 10773
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\resume_download.py",
+    "sha256": "add8a62b452a000e5c05b7eee6c23fae716c4b77974b793fdb180dd94521f55f",
+    "bytes": 5380
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\train_judge.py",
+    "sha256": "aed7ea7f123acef905cbd1b20769a4a71192452f8d504b83d13cc3d295f4c4ba",
+    "bytes": 9864
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v4_heldout\\README.md",
+    "sha256": "29a7f37b7100a61541ae6d26120235ecc7bf38332a54ce9a8d4987a5e6fcc9d7",
+    "bytes": 5153
+  },
+  {
+    "path": "counterfactual-mri-generation\\src\\data\\preprocess.py",
+    "sha256": "2bdb77560b2fd1c401683721e4b9746e1552b46fbcf4a5eacddf41152df443bd",
+    "bytes": 20350
+  },
+  {
+    "path": "counterfactual-mri-generation\\scripts\\v2_quickwins\\judge_model.py",
+    "sha256": "77724aa2b018599785c7d19fe7547fa2eafb9d44ba49d4f8675b8f7477b808da",
+    "bytes": 1721
+  },
+  {
+    "path": "counterfactual-mri-generation\\AGENTS.md",
+    "sha256": "271bcaa4549429048f1af399eb0df02d4dc9d5c00dcc0f919b83642fed2c5080",
+    "bytes": 1069
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "fac8466707196de0bd6fbffd846840d95913800572c3dfbb4c62fa04fbdc0649",
+    "bytes": 10594
+  },
+  {
+    "path": "improvements\\tasks\\02_heldout_judge.md",
+    "sha256": "6b3c4a75d9db70c45dffbdb1d1b2fa7e6465ebefc8d00d967090559dae49d8ca",
+    "bytes": 1559
+  },
+  {
+    "path": "improvements\\tasks\\06_downstream.md",
+    "sha256": "d93c732523eceb4e03d2bdfe7e3680af6a61ad61f39fedae6e2cda5317bd830f",
+    "bytes": 1420
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "phases": {
+    "epoch10_field_strength": {
+      "predictions": 23400,
+      "paired_target_slices": 300,
+      "failed_arm_slices": 0,
+      "status": "complete",
+      "generation_log_sha256": "8c257cdf17afe4508cc6ef0fae4e8190060a336d8cc3d82372319121c409b510",
+      "per_slice_sha256": "8db977cf85b11e686d53f95c996127b15bf4df74b0b9b7998e27936a50793ccd"
+    },
+    "epoch110_field_strength": {
+      "predictions": 23400,
+      "paired_target_slices": 300,
+      "failed_arm_slices": 0,
+      "status": "complete",
+      "generation_log_sha256": "c4b4b3783a8690712138649fd63bfa8ed70ed9c06280db8ce40753be932a5b9e",
+      "per_slice_sha256": "fa125f4cc03b67e9d8cb0a97bf79eb9555257828f5a6aa430f934f9283fff9a0"
+    }
+  },
+  "protocol_sha256": "91f4ef155c5b3ad9382c4cd1c635a360ccaf34746f0247eb4dcd756a5ce7cb63",
+  "static_sha256": "da54eb8c3356d5dcbf0151d58d9921e56886a74fe31ba1b977b4fc1c09f5fa92"
+}

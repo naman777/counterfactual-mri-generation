@@ -1,0 +1,44 @@
+{
+  "status": "target_met",
+  "lock_sha256": "d0a339612ef1ab8fc736db8ec99ce072eba207966de3f83259eadb938287eeb7",
+  "dicom_bytes": 1192001936,
+  "accepted_patients": 60,
+  "verified_dicom_instances": 3721,
+  "reproduced_arrays": 300,
+  "scanner_cells": [
+    {
+      "manufacturer": "GE",
+      "field_strength": "1.5T",
+      "patients": 15,
+      "slices": 75,
+      "exclusions": 0,
+      "reserves_attempted": 0
+    },
+    {
+      "manufacturer": "GE",
+      "field_strength": "3.0T",
+      "patients": 15,
+      "slices": 75,
+      "exclusions": 0,
+      "reserves_attempted": 0
+    },
+    {
+      "manufacturer": "Siemens",
+      "field_strength": "1.5T",
+      "patients": 15,
+      "slices": 75,
+      "exclusions": 0,
+      "reserves_attempted": 0
+    },
+    {
+      "manufacturer": "Siemens",
+      "field_strength": "3.0T",
+      "patients": 15,
+      "slices": 75,
+      "exclusions": 0,
+      "reserves_attempted": 0
+    }
+  ],
+  "exclusions_by_reason": {},
+  "verification_source_sha256": "5cc8f8d979928748cf8d921420085043561b26edaeac34c21472bd02cfcc2ee5"
+}

@@ -1,0 +1,11 @@
+{
+  "stage": "regrade_b3",
+  "results": {
+    "b3_regrade": {
+      "complete": true,
+      "sets": 37,
+      "output": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_heldout_judge\\b2_local_20261016_01\\regrade_b3"
+    }
+  },
+  "paper_integration_complete": false
+}

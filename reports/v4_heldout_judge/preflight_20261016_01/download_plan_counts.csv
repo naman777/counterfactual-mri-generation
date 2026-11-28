@@ -1,0 +1,9 @@
+judge_split,manufacturer_label,planning_field_strength_label,patients,instances,series_size_MB
+train,0,0,12,786,275.811134
+train,0,1,12,712,374.878112
+train,1,0,12,786,148.497114
+train,1,1,12,697,132.72887799999998
+val,0,0,4,285,91.072936
+val,0,1,4,228,120.04540800000001
+val,1,0,4,242,55.513286
+val,1,1,4,245,42.49158

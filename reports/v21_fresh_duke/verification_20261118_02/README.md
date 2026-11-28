@@ -1,0 +1,1 @@
+Produced by `python -m scripts.fresh_duke.verify --acquisition-id acquisition_20261118_02 --verification-id verification_20261118_02`. verified.json records the independent rank, eligibility, scanner balance, DICOM, slice selection, hash and array replay checks.

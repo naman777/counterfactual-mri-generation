@@ -1,0 +1,27 @@
+% Pseudocode uses the frozen sampler's zero-based schedule.
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\refstepcounter{algorithm}\label{alg:edit}%
+\hrule height 0.6pt
+\vspace{5pt}
+\textbf{Algorithm \thealgorithm. Acquisition-conditioned slice edit}
+\par\vspace{4pt}\hrule height 0.35pt\vspace{5pt}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}r@{\hspace{0.8em}}p{\dimexpr\linewidth-1.5em\relax}@{}}
+ & \textbf{Input}\quad Source slice $\src$, source metadata $\csrc$,
+   requested values, edit step $\tedit$, scale $w$\\
+1 & Copy $\csrc$ to $\ctgt$ and replace the requested categorical entry.\\
+2 & Scale the source to $2\src-1$ and initialise $v_{\tedit}$
+    by sampling the forward process in~\eqref{eq:forward}.\\
+3 & \textbf{For} $t=\tedit,\ldots,0$:\\
+4 & \quad Evaluate the U-Net on $v_t$ with target and null metadata.\\
+5 & \quad Combine the estimates into $\tilde\epsilon_t$ using~\eqref{eq:guidance}.\\
+6 & \quad Update to $v_{t-1}$ using the DDPM mean and add noise with variance $\beta_t$ if $t>0$.\\
+7 & Convert the final sample to $\edit=\operatorname{clip}((v_{-1}+1)/2,0,1)$.\\
+8 & Compare $(\src,\edit)$ and score both with each frozen assessor.\\
+ & \textbf{Output}\quad Edited slice, comparison maps, histograms, and scores.\\
+\end{tabular}
+\par\vspace{5pt}\hrule height 0.6pt
+\end{minipage}
+\par\medskip

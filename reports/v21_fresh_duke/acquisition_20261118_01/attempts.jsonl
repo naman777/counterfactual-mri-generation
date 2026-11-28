@@ -1,0 +1,8 @@
+{"patient_id": "Breast_MRI_496", "series_uid": "1.3.6.1.4.1.14519.5.2.1.46885723774668135041108951236078437435", "rank": 1, "transfer_attempts": 1, "stored_bytes_total": 9063166, "status": "accepted"}
+{"patient_id": "Breast_MRI_815", "series_uid": "1.3.6.1.4.1.14519.5.2.1.299385268119850747853147914133374652025", "rank": 2, "transfer_attempts": 1, "stored_bytes_total": 37497858, "status": "accepted"}
+{"patient_id": "Breast_MRI_020", "series_uid": "1.3.6.1.4.1.14519.5.2.1.68248981863648150929915195438374962748", "rank": 3, "transfer_attempts": 1, "stored_bytes_total": 50288062, "status": "accepted"}
+{"patient_id": "Breast_MRI_877", "series_uid": "1.3.6.1.4.1.14519.5.2.1.306972674409687223481774861775459802798", "rank": 4, "transfer_attempts": 1, "stored_bytes_total": 81348068, "status": "accepted"}
+{"patient_id": "Breast_MRI_350", "series_uid": "1.3.6.1.4.1.14519.5.2.1.299328402464626335397505659057206624385", "rank": 5, "transfer_attempts": 1, "stored_bytes_total": 119259578, "status": "accepted"}
+{"patient_id": "Breast_MRI_004", "series_uid": "1.3.6.1.4.1.14519.5.2.1.167404193140237040482138369872462453698", "rank": 6, "transfer_attempts": 1, "stored_bytes_total": 131254424, "status": "accepted"}
+{"patient_id": "Breast_MRI_480", "series_uid": "1.3.6.1.4.1.14519.5.2.1.134805868441979242118091872823898580140", "rank": 7, "transfer_attempts": 1, "stored_bytes_total": 165479842, "status": "accepted"}
+{"patient_id": "Breast_MRI_220", "series_uid": "1.3.6.1.4.1.14519.5.2.1.94834749304470689191574678942505311131", "rank": 8, "transfer_attempts": 1, "stored_bytes_total": 201281942, "status": "accepted"}

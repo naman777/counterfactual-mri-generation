@@ -1,0 +1,27 @@
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  box/.style={draw=black!75, line width=.55pt, rounded corners=1mm,
+    fill=black!3, minimum height=7mm, inner xsep=1.4mm, inner ysep=1mm,
+    align=center, font=\footnotesize},
+  flow/.style={-{Stealth[length=1.5mm,width=1mm]},line width=.6pt}
+]
+  \node[box] (source) at (16,0) {Source slice $\src$};
+  \node[box,text width=32mm] (request) at (59,0)
+    {Switch manufacturer or field strength\\Keep source echo time};
+  \node[box] (noise) at (16,-15) {Add noise at $\tedit$};
+  \node[box,fill=blue!8] (edit) at (59,-15) {Guided reverse diffusion};
+  \node[box] (out) at (59,-26) {Edited slice $\edit$};
+  \node[font=\footnotesize] (pair) at (37,-34) {Compare $(\src,\edit)$};
+  \node[box,fill=green!8, text width=29mm] (maps) at (17,-46)
+    {Difference, SSIM\\and histograms};
+  \node[box,fill=green!8, text width=35mm] (scores) at (59,-46)
+    {Original CNN and held-out\\ResNet-18 label scores};
+  \draw[flow] (source) -- (noise);
+  \draw[flow] (noise) -- (edit);
+  \draw[flow] (request) -- (edit);
+  \draw[flow] (edit) -- (out);
+  \draw[flow] (source.west) -- ++(-2.3,0) |- (pair.west);
+  \draw[flow] (out.south) |- (pair.east);
+  \draw[flow] (pair.south) -- ++(0,-2.5) -| (maps.north);
+  \draw[flow] (pair.south) -- ++(0,-2.5) -| (scores.north);
+\end{tikzpicture}

@@ -1,0 +1,68 @@
+% Single-column reading layout based on the visual conventions of NIPS 2017.
+% IEEEtran still controls numbering, floats, equations, captions and citations.
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{fancyhdr,placeins}
+\fancypagestyle{review}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{review}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{15pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\AtBeginDocument{\fontsize{10}{11.4}\selectfont}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-15pt plus -3pt minus -2pt}{4pt plus 1pt}%
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-11pt plus -2pt minus -1pt}{2pt plus 1pt}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {6pt plus 1pt}{-0.7em}{\normalfont\normalsize\bfseries}}
+\newcommand{\review@display@section}{\thesection}
+\newcommand{\review@display@subsection}{\Alph{subsection}}
+\renewcommand{\@seccntformat}[1]{%
+  \ifcsname review@display@#1\endcsname
+    \csname review@display@#1\endcsname
+  \else
+    \csname the#1\endcsname
+  \fi.\hspace{0.6em}}
+\renewcommand{\maketitle}{%
+  \thispagestyle{review}%
+  \noindent\rule{\linewidth}{3.6pt}\par
+  \vspace{7pt}%
+  {\centering\bfseries\fontsize{17}{19.4}\selectfont\@title\par}%
+  \vspace{5pt}%
+  \noindent\rule{\linewidth}{0.65pt}\par
+  \vspace{12pt}%
+  {\centering\bfseries\@author\par}%
+  {\centering\small\relax
+   Department of Computer Science and Engineering\par
+   Thapar Institute of Engineering and Technology, Patiala, India\par}%
+  \vspace{9pt}%
+}
+\renewenvironment{abstract}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0.4in}%
+    \setlength{\rightmargin}{0.4in}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+  }\item[]%
+  {\centering\bfseries\fontsize{12}{14}\selectfont Abstract\par}%
+  \vspace{4pt}\noindent\ignorespaces
+}{\end{list}}
+\renewenvironment{IEEEkeywords}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0.4in}%
+    \setlength{\rightmargin}{0.4in}%
+    \setlength{\topsep}{4pt}%
+  }\item[]\small\textbf{Index Terms---}\ignorespaces
+}{\end{list}}
+\makeatother

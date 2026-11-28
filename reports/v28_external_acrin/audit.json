@@ -1,0 +1,78 @@
+{
+  "index_version": "23.10.1",
+  "index_sha256": "ee8e425659fd5d915c5244ecbe156923ca56cfabe190a3eecfc6289d8c1c2cd0",
+  "script_sha256": "eaca900b5d5ade7aa0c3e8d95c1d2e31abe08ac2c38510f8ac4a9899fde9f7d5",
+  "documents": {
+    "https://www.cancerimagingarchive.net/wp-content/uploads/ACRIN-6698_protocol.pdf": {
+      "bytes": 722976,
+      "sha256": "135d327e42e9a8c6857686fe0439cc8df2824d16f9341e4fc8dd5fdb98d6ada5"
+    },
+    "https://www.cancerimagingarchive.net/wp-content/uploads/ACRIN-6698-MRI-Acquisition-Parameters_20210520.pdf": {
+      "bytes": 98722,
+      "sha256": "ecde9bb6ce8b8c69b75d97b096ef6b445950432818f6d683085460b97f632dd7"
+    },
+    "https://www.cancerimagingarchive.net/wp-content/uploads/ACRIN-6698-ISPY2-DWI-and-DCE-MRI-Data-Descriptions_20210520.pdf": {
+      "bytes": 273997,
+      "sha256": "d1c1525a962d916483b0fde69736a6717cc647ee19468690d5d591c4e077544e"
+    }
+  },
+  "registry": "https://clinicaltrials.gov/api/v2/studies/NCT01564368",
+  "registry_listed_facilities": [
+    "University of Alabama at Birmingham",
+    "University of California, San Francisco",
+    "University of Minnesota",
+    "Oregon Health and Science University",
+    "University of Pennsylvania",
+    "University of Texas M.D. Anderson Cancer Center",
+    "University of Washington/SCCA"
+  ],
+  "duke_reference_series": 72,
+  "acrin_patients": 385,
+  "acrin_series": 18747,
+  "acrin_mr_series": 16534,
+  "catalogue_shared_values_with_duke": {
+    "PatientID": 0,
+    "StudyInstanceUID": 0,
+    "SeriesInstanceUID": 0
+  },
+  "probes": 552,
+  "probe_failures": 1,
+  "baseline_patients": 385,
+  "baseline_patients_with_scanner_and_site": 385,
+  "sampled_t1_or_dce": 540,
+  "sampled_t1_2d_se": 0,
+  "ambiguous_series_total": 11,
+  "possible_2d_se_series_for_review": [],
+  "sampled_t1_dce_signature_counts": [
+    {
+      "MRAcquisitionType": "",
+      "ScanningSequence": "GR",
+      "probes": 8
+    },
+    {
+      "MRAcquisitionType": "3D",
+      "ScanningSequence": "GR",
+      "probes": 403
+    },
+    {
+      "MRAcquisitionType": "3D",
+      "ScanningSequence": "RM",
+      "probes": 129
+    }
+  ],
+  "baseline_overlap_by_strength": [
+    {
+      "tesla": 1.5,
+      "sites": 7,
+      "vendors": 3,
+      "patients": 256
+    },
+    {
+      "tesla": 3.0,
+      "sites": 4,
+      "vendors": 3,
+      "patients": 129
+    }
+  ],
+  "verified_eligible_patients": 0
+}

@@ -1,0 +1,8 @@
+{
+  "cancelled_by": "user request in chat: run B2 on the local RTX 3050 instead of Modal",
+  "queue_process_id": 1176,
+  "dispatched": false,
+  "remote_namespace_created": false,
+  "cloud_spend_usd": 0.0,
+  "replacement_run": "b2_local_20261016_01"
+}

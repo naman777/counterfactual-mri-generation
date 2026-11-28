@@ -1,0 +1,22 @@
+{
+  "split": "original_validation_only",
+  "selection": "100 slices seed42 max10/patient, same selector as B1/B3",
+  "label_handling": "source labels remain fixed under every transform",
+  "bootstrap": "10000 slice and patient-cluster resamples seed42; paired differences per slice",
+  "device": "cuda",
+  "training_run": false,
+  "test_data_used": false,
+  "generator_or_operating_point_changed": false,
+  "exploratory": true,
+  "source_sha256": "5f6be9e68d8d74cc89e3f8bec27280378cf122eac7ece6da3cde801921d75fc9",
+  "asset_sha256": {
+    "plain0.pt": "7950638d8863b0497829f7267c2fd12c5b6fc121bc97e005ae5d3bd88af79844",
+    "plain1.pt": "baa4b9eeb3948fa9b5b5f50cae7c309684e360539ec7487bacf8fb9249eb2e5f",
+    "plain2.pt": "f806591c754dec28dc0f500c49aa5e702655d3a4aa49fb38fef3f25c9137f5a8",
+    "predictor.pt": "80bc69f6d6b33699cad764da28c0032dec9028bbf527311098694e1866563eb5",
+    "robust0.pt": "07e189c397be1999709588afa9b2c533d3b19231f238f2fb7b0985c1e0072c67",
+    "robust1.pt": "bdfbb321f7065e898d2fa6df89d0c1f6f80dc9a6e071bc91facb5f494015f3a1",
+    "robust2.pt": "cdd2e2fbd87d8ac2dfe77ed5aa7e4ac1696d18a60ac0bd4be4b363d70d167db1"
+  },
+  "input_pack": "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\reports\\v4_diffusion\\b1_20261016_01\\inputs\\pack.npz"
+}

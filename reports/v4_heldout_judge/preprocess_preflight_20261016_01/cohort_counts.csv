@@ -1,0 +1,9 @@
+judge_split,manufacturer_label,field_strength_label,patients,slices
+train,0,0,12,786
+train,0,1,12,712
+train,1,0,12,786
+train,1,1,12,697
+val,0,0,4,285
+val,0,1,4,228
+val,1,0,4,242
+val,1,1,4,245

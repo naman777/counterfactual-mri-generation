@@ -1,0 +1,6 @@
+{
+  "source_predictions": "reports\\v4_heldout_judge\\orientation_probe_20261016_01\\per_slice_predictions.csv",
+  "sha256": "4e7f5e944530eeaf3bf4d301e0060dd104803ebdc4ad977b4e119212fcee905d",
+  "interval_method": "approximate Wilson binomial slice interval; not adjusted for patient correlation",
+  "scientific_scope": "exploratory validation-only orientation stress, source labels fixed"
+}

@@ -1,0 +1,29 @@
+{
+  "paired_slices": 100,
+  "historical_patients": 16,
+  "historical_equal_patient_mean": 0.8405257936507937,
+  "historical_sd": 0.1989066272698878,
+  "five_slice_sd": 0.20950750936174564,
+  "stress_sd": 0.25,
+  "target_half_width_goal": 0.06,
+  "floor_stress_half_width_goal": 0.08,
+  "target": {
+    "patients": 60.0,
+    "per_cell": 15.0,
+    "historical_half_width": 0.05144068788546714,
+    "five_slice_half_width": 0.05418225901601565,
+    "stress_half_width": 0.06465431618785318
+  },
+  "minimum": {
+    "patients": 44.0,
+    "per_cell": 11.0,
+    "historical_half_width": 0.0606045776587401,
+    "five_slice_half_width": 0.06383454536170365,
+    "stress_half_width": 0.0761721448030341
+  },
+  "inputs": {
+    "reports/v2_quickwins/fs_t100_w5/field_strength/field_strength_results.csv": "f279c115eeb81ecfd1229b666aecdad8382ffd60fc464f05dce41da603df29b9",
+    "reports/v4_heldout_judge/b2_local_20261016_01/regrade_old/per_slice.csv": "d5eee1b5baff1283d0480ec34ef4a53f8de6a07ed015a12bc63c61d66ddd5d0e",
+    "data/processed/ax_t1_128/splits/test.csv": "7cdea36d0d5804a34c2dcc3685b15f4bb85c01c999e83cdfabcc58895e92651c"
+  }
+}

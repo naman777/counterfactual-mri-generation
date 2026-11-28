@@ -1,0 +1,22 @@
+[
+  {
+    "path": "inputs\\heldout_train_val_float32.npz",
+    "bytes": 158696436,
+    "sha256": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8"
+  },
+  {
+    "path": "inputs\\old_counterfactual_sets.npz",
+    "bytes": 58502256,
+    "sha256": "c0942f311669a573241b80a02510ca337679708561a2372234379ddfc4e04fa1"
+  },
+  {
+    "path": "inputs\\old_sets.json",
+    "bytes": 53244,
+    "sha256": "6e3f28ca5724b11ce2637583cf66434beb0fb686dcc2625581a66ddf7d7764a8"
+  },
+  {
+    "path": "inputs\\summary.json",
+    "bytes": 2463,
+    "sha256": "b3f8197ea0e771130fe889ca455647bbcb3518a5eb2f5ba1f3bad318192f3686"
+  }
+]

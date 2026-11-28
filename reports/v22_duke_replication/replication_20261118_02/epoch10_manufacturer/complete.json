@@ -1,0 +1,8 @@
+{
+  "predictions": 7800,
+  "paired_target_slices": 300,
+  "failed_arm_slices": 0,
+  "status": "complete",
+  "generation_log_sha256": "2b78f67cc71bbf882ea0d7e4dda2a7c4b36fed555749ca685346cb18bc49ccc3",
+  "per_slice_sha256": "2132449d53f44b0c18b194f6efc97de17feacda637d7ba0126205879fd1fb520"
+}

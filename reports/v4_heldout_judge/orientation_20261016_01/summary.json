@@ -1,0 +1,19 @@
+{
+  "exploratory_header_audit": true,
+  "model_evaluated": false,
+  "images_reoriented": false,
+  "original_patients": 103,
+  "heldout_patients": 64,
+  "slice_headers": 10336,
+  "missing_or_non_axial_column_y": 0,
+  "manufacturer_matches_column_y_sign_slices": 10336,
+  "patient_signs_constant": true,
+  "source_sha256": "8c28ab8dfec6a23ed0da60c005d21b8e2d32000e1a2fd925991607f6daefbd37",
+  "input_sha256": {
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\train.csv": "b72b9470274dc481084152bf75b06e1a6811a24fe111eb08cb27b9300ecad724",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\val.csv": "80ff495a52db13bdcd8d3a6ee9780405a67226f9d4f6616ce3c7b1b15107e52f",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128\\splits\\test.csv": "7cdea36d0d5804a34c2dcc3685b15f4bb85c01c999e83cdfabcc58895e92651c",
+    "D:\\mri-one-capstone\\capstone\\counterfactual-mri-generation\\data\\processed\\ax_t1_128_heldout\\preflight_20261016_01\\processed_metadata.csv": "abd2dc6d50ae59af35957d5bb34360bf5901fbb8968c983fe9055411baff72eb"
+  },
+  "dicom_standard": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html"
+}

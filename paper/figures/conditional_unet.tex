@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  flow/.style={-{Stealth[length=1.5mm,width=1mm]},line width=.55pt},
+  module/.style={draw=black!70,line width=.5pt,rounded corners=.8mm,
+    minimum height=6.5mm,inner xsep=1.2mm,inner ysep=1mm,
+    align=center,font=\footnotesize,fill=black!3},
+  metadata/.style={module,fill=orange!10},
+  feature/.style={module,fill=blue!8,text width=25mm},
+  info/.style={font=\scriptsize,fill=white,inner sep=.7mm}
+]
+  \node[metadata,inner xsep=.7mm,font=\scriptsize] (m) at (9,0) {Manufacturer\\32-d lookup};
+  \node[metadata,inner xsep=.7mm,font=\scriptsize] (f) at (29,0) {Field strength\\32-d lookup};
+  \node[metadata,inner xsep=.7mm,font=\scriptsize] (tau) at (50,0) {Source echo time\\32-d MLP};
+  \node[module,inner xsep=.7mm,font=\scriptsize] (t) at (71,0) {Timestep\\Sinusoid, MLP};
+  \node[metadata] (c) at (30,-13) {Concatenate, project\\$c\in\mathbb{R}^{128}$};
+  \node[module] (e) at (71,-13) {$e_t\in\mathbb{R}^{128}$};
+  \node[module] (joint) at (48,-24) {Project $[e_t;c]$ into each residual block};
+  \draw[flow] (m.south) |- ([xshift=-7mm,yshift=1.8mm]c.north) -- ([xshift=-7mm]c.north);
+  \draw[flow] (f) -- (c);
+  \draw[flow] (tau.south) |- ([xshift=7mm,yshift=1.8mm]c.north) -- ([xshift=7mm]c.north);
+  \draw[flow] (t) -- (e);
+  \draw[flow] (c) -- (c.south |- joint.north);
+  \draw[flow] (e) -- (e.south |- joint.north);
+
+  \node[module] (in) at (19,-35) {$u_t$ and input convolution};
+  \node[module] (out) at (63,-35) {Output convolution, $\epsilon_\theta$};
+  \node[feature] (d1) at (19,-47) {Encoder\\$128^2$, 64 channels};
+  \node[feature] (d2) at (19,-61) {Encoder\\$64^2$, 128 channels};
+  \node[feature] (d3) at (19,-75) {Encoder\\$32^2$, 256 channels};
+  \node[feature,fill=blue!15] (mid) at (63,-75) {Bottleneck\\$32^2$, 256 channels};
+  \node[feature] (u2) at (63,-61) {Decoder\\$64^2$, 128 channels};
+  \node[feature] (u1) at (63,-47) {Decoder\\$128^2$, 64 channels};
+  \draw[flow] (in) -- (d1);
+  \draw[flow] (d1) -- node[info,left] {Down} (d2);
+  \draw[flow] (d2) -- node[info,left] {Down} (d3);
+  \draw[flow] (d3) -- (mid);
+  \draw[flow] (mid) -- node[info,right] {Up} (u2);
+  \draw[flow] (u2) -- node[info,right] {Up} (u1);
+  \draw[flow] (u1) -- (out);
+  \draw[flow,densely dashed] (d1) -- node[info,above] {Skip} (u1);
+  \draw[flow,densely dashed] (d2) -- node[info,above] {Skip} (u2);
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+SeriesDescription,in_original_cohort,patients,series,series_size_MB
+AIMI breast-tumor AI segmentation,False,710,710,7062.271536
+AIMI breast-tumor AI segmentation,True,95,95,951.656588
+AIMI breast-tumor radiologist 10 corrected segmentation,False,46,46,469.16284
+AIMI breast-tumor radiologist 10 corrected segmentation,True,1,1,11.353726
+AIMI breast-tumor radiologist 9 corrected segmentation,False,42,42,434.60529
+AIMI breast-tumor radiologist 9 corrected segmentation,True,3,3,27.644508
+Segmentation,False,117,117,21.091902
+Segmentation,True,10,10,1.868978

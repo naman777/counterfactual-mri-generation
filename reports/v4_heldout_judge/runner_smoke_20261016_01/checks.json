@@ -1,0 +1,7 @@
+{
+  "synthetic_cpu_smoke_only": true,
+  "augmentation_reproducible_and_bounded": true,
+  "two_head_forward_backward_finite": true,
+  "no_cohort_training": true,
+  "source_sha256": "b14cce1d1b247316b58b19d368cc97e1626fc5175f7c3bb319b9cc3437f10ee0"
+}

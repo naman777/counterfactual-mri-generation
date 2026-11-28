@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "original_test_slices": 934,
+  "original_test_patients": 16,
+  "frozen_checkpoint_manifest_sha256": "a8ea5b0bad57fb68fa2f6bdb12dc3b87ca46ccaba5e5b61c8e6cb45531e728a5",
+  "test_noise": "numpy.default_rng(0) float32 standard normal sigma0.03, shared across judges"
+}

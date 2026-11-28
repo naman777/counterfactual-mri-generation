@@ -1,0 +1,1 @@
+Synthetic CPU forward/backward and augmentation smoke of scripts/v4_heldout/train_judge.py, invoked with system Python. checks.json records results and source hash. This does not train a judge on MRI or estimate any scientific performance. Full pack leakage/alignment validation follows preprocessing.

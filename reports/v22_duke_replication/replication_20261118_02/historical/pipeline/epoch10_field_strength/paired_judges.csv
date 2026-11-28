@@ -1,0 +1,3 @@
+slice_id,patient_id,mfg,fs,target_label,hit_original,native_source_correct_original,hit_heldout,native_source_correct_heldout,difference
+example_000,Breast_MRI_210,1,0,1,True,True,True,True,0
+example_001,Breast_MRI_068,0,1,0,True,True,False,True,1

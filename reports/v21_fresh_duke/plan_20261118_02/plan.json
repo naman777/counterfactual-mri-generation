@@ -1,0 +1,27 @@
+{
+  "catalogue_version": "23.10.1",
+  "catalogue_sha256": "ee8e425659fd5d915c5244ecbe156923ca56cfabe190a3eecfc6289d8c1c2cd0",
+  "planning_label_source": "reports/v4_heldout_judge/preflight_20261016_01/catalog_candidates.csv",
+  "planning_label_sha256": "5915a20dadd9413c2686ef5d59b05bd1daf716c9e397045219cadb4d1e68e223",
+  "prior_patients": 198,
+  "total_manifest_patients": 922,
+  "catalog_eligible_patients": 526,
+  "seed": "duke-replication-42",
+  "initial_patients": 60,
+  "initial_instances": 3721,
+  "initial_catalogue_GB": 1.1920019359999998,
+  "released_patients_including_reserves": 80,
+  "released_catalogue_GB": 1.590555326,
+  "minimum_per_cell": 11,
+  "target_per_cell": 15,
+  "order_sha256": "84803b8dfe97db1781aba98fe5e7a9ea7db8a934c2eefe457eb6de5d32cf06bd",
+  "patient_manifest_sha256": "8babc1d54189deca39fe664c5bb83763b5bb802885bd9927362104f1a2078e3d",
+  "frozen_code_and_maps": {
+    "scripts/fresh_duke/plan.py": "f86b2f83848a4f415cfefa7b3ad12a4d0403368f9a2eb37012cddb0b01d6b511",
+    "scripts/fresh_duke/acquire.py": "afdc3c84829630b4844da99ba28d6b33c81242759887e8bd896b96f3038ad52c",
+    "src/data/preprocess.py": "2bdb77560b2fd1c401683721e4b9746e1552b46fbcf4a5eacddf41152df443bd",
+    "data/processed/ax_t1_128/label_maps/echo_time_stats.json": "a9a323c7546afeda44c16bd544b811543f40ff7eb9dd5085c6ee11d096a38f50",
+    "data/processed/ax_t1_128/label_maps/field_strength_to_id.json": "71517831413fd0f942224563ca2299862db896dc1f3397177bccbf0c3d8cf3b7",
+    "data/processed/ax_t1_128/label_maps/manufacturer_to_id.json": "acaa025635a11de4d4c6301f0d6acc5b3bb3cef6b7252ba5c70c0e3515288c8f"
+  }
+}

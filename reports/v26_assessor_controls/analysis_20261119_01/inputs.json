@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "reports/v22_duke_replication/replication_20261118_02/protocol.json": "91f4ef155c5b3ad9382c4cd1c635a360ccaf34746f0247eb4dcd756a5ce7cb63",
+    "reports/v22_duke_replication/replication_20261118_02/inputs.csv": "6f0e0966dd487d78de8ce99da3982336894eca3edadbea9e575adc79b276a682",
+    "reports/v22_duke_replication/replication_20261118_02/real/per_slice.csv": "035524ec6e3e4d95aad14fbd548c458914659e408687f647d24a7172fc6effa0",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/per_slice.csv": "8db977cf85b11e686d53f95c996127b15bf4df74b0b9b7998e27936a50793ccd",
+    "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/per_slice.csv": "fa125f4cc03b67e9d8cb0a97bf79eb9555257828f5a6aa430f934f9283fff9a0",
+    "reports/v4_heldout_judge/b2_20261016_01/inputs/heldout_train_val_float32.npz": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8",
+    "reports/v4_heldout_judge/b2_20261016_01/inputs/summary.json": "b3f8197ea0e771130fe889ca455647bbcb3518a5eb2f5ba1f3bad318192f3686",
+    "reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed0/train.json": "69e817f15dc9c604ddc73b323e9b37de91b12285bcc406e36a4793267ad93265",
+    "scripts/fresh_duke/assessor_cnn.py": "9dafcd4935c060ce02c43624fcc54ce5b443c6841fbeb827950b5ceaf4bff17b",
+    "scripts/v4_heldout/train_judge.py": "fd884fc2db5342d723c62cce4613087d9bdb8a4d2e87ca11ad9667350b5b39d3",
+    "src/models/predictor.py": "a6c7cf393fd73452d017f4919cbb5bb634538f313637c0c85cb4322f8cb13fd8",
+    "reports/v26_assessor_controls/cnn_seed0_20261119_01/training/judge_heldout_smallcnn_seed0.pt": "fb9e37da5f93f01f566d4ca950a7c476e7b5fc5fa92c6f771782b2a1e5de75dc",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/generation.jsonl": "8c257cdf17afe4508cc6ef0fae4e8190060a336d8cc3d82372319121c409b510",
+    "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/generation.jsonl": "c4b4b3783a8690712138649fd63bfa8ed70ed9c06280db8ce40753be932a5b9e"
+  },
+  "script_sha256": "726742136cc4f421f58db0044cac03a9fe8e11d279ce4554d49da5905b3ab9e1",
+  "cnn_run": "reports\\v26_assessor_controls\\cnn_seed0_20261119_01"
+}

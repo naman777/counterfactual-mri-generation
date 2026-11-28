@@ -1,0 +1,11 @@
+{
+  "inputs": {
+    "reports/v22_duke_replication/replication_20261118_02/protocol.json": "91f4ef155c5b3ad9382c4cd1c635a360ccaf34746f0247eb4dcd756a5ce7cb63",
+    "reports/v22_duke_replication/replication_20261118_02/inputs.csv": "6f0e0966dd487d78de8ce99da3982336894eca3edadbea9e575adc79b276a682",
+    "reports/v22_duke_replication/replication_20261118_02/real/per_slice.csv": "035524ec6e3e4d95aad14fbd548c458914659e408687f647d24a7172fc6effa0",
+    "reports/v22_duke_replication/replication_20261118_02/epoch10_field_strength/per_slice.csv": "8db977cf85b11e686d53f95c996127b15bf4df74b0b9b7998e27936a50793ccd",
+    "reports/v22_duke_replication/replication_20261118_02/epoch110_field_strength/per_slice.csv": "fa125f4cc03b67e9d8cb0a97bf79eb9555257828f5a6aa430f934f9283fff9a0"
+  },
+  "script_sha256": "20470d5d6c5e47ff2035f1d25a9e1942bea760a4ccec3c324204fd51edf72b8b",
+  "cnn_run": null
+}

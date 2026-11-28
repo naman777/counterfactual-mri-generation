@@ -1,0 +1,22 @@
+[
+  {
+    "path": "reports/v4_heldout_judge/b2_20261016_01/inputs/heldout_train_val_float32.npz",
+    "sha256": "98a268ddad088bbc1ff58650ee28af665523201c2424894f7520343c7c4aa6a8"
+  },
+  {
+    "path": "reports/v4_heldout_judge/b2_20261016_01/inputs/summary.json",
+    "sha256": "b3f8197ea0e771130fe889ca455647bbcb3518a5eb2f5ba1f3bad318192f3686"
+  },
+  {
+    "path": "reports/v4_heldout_judge/b2_local_20261016_01/inputs/old_sets.json",
+    "sha256": "6e3f28ca5724b11ce2637583cf66434beb0fb686dcc2625581a66ddf7d7764a8"
+  },
+  {
+    "path": "reports/v4_heldout_judge/b2_local_20261016_01/inputs/old_counterfactual_sets.npz",
+    "sha256": "c0942f311669a573241b80a02510ca337679708561a2372234379ddfc4e04fa1"
+  },
+  {
+    "path": "reports/v4_diffusion/b1_20261016_01/inputs/pack.npz",
+    "sha256": "b2fc188e58ec6fea9f04957f498247ac5a311feb2f7a881dedc214fd6cca180e"
+  }
+]

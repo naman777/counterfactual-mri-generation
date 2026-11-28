@@ -1,0 +1,364 @@
+family,SeriesDescription,series,patients
+ambiguous,ISPY2: VISTA,11,7
+dce_analysis_export,ISPY2: VOLSER: bi-lateral: PE2,46,16
+dce_analysis_export,ISPY2: VOLSER: bi-lateral: PE3,1,1
+dce_analysis_export,ISPY2: VOLSER: bi-lateral: PE5,44,15
+dce_analysis_export,ISPY2: VOLSER: bi-lateral: PE6,1,1
+dce_analysis_export,ISPY2: VOLSER: bi-lateral: SER,46,16
+dce_analysis_export,ISPY2: VOLSER: bi-lateral: original DCE,46,16
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: PE1,1,1
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: PE2,1062,370
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: PE3,1,1
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: PE4,4,4
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: PE5,336,137
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: PE6,724,252
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: SER,1064,371
+dce_analysis_export,ISPY2: VOLSER: uni-lateral cropped: original DCE,1064,371
+diffusion_or_diffusion_derivative,ACRIN-6698: #2-4bval_100/2_600/4_800/8_T2_2nex_eDWI_,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: #2_4bval_100/2_600/4_800/8_T2_2nex_eDWI_,8,8
+diffusion_or_diffusion_derivative,ACRIN-6698: #2_bval_100/2_600/4_800/8_T2_2nex_eDWI_,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: 4bval_100/2_600/4_800/8_T2_2nex_eDWI_,320,108
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S10004: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S10: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S1101: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S1128: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S11: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S1228: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S1328: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S13: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S1401: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S1428: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S17: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S19: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S21: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S22: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S24: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S2: bVals=0,100,600,800",28,12
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S3: bVals=0,100,600,800",59,24
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S401: bVals=0,100,600,800",35,16
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S4: bVals=0,100,600,800",380,182
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S501: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S528: bVals=0,100,600,800",8,8
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S5: bVals=0,100,600,800",142,89
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S601: bVals=0,100,600,800",25,14
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S628: bVals=0,100,600,800",114,53
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S628: bVals=0,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S6: bVals=0,100,600,800",30,26
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S701: bVals=0,100,600,800",23,10
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S728: bVals=0,100,600",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S728: bVals=0,100,600,800",43,35
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S728: bVals=0,100,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S7: bVals=0,100,600,800",7,6
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S801: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S828: bVals=0,100,600,800",9,9
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S8: bVals=0,100,600,800",6,5
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S928: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: ADC: from S9: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: AX BILAT DWI b = 0,100,600,800",121,36
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 100,237,74
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 511e 6698,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 600,239,73
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 6698,98,31
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 6698 R3_TRACEW_DFC,10,6
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 6698 R3_TRACEW_DFC_MIX,2,1
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 6698 REPRO,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: AX DWI 800,238,74
+diffusion_or_diffusion_derivative,ACRIN-6698: AX T2 DWI BILATERAL PRE B-800,50,21
+diffusion_or_diffusion_derivative,"ACRIN-6698: Ax DWI 100,600,800 DE",20,6
+diffusion_or_diffusion_derivative,ACRIN-6698: Ax T2 DWI BILATERAL PRE b-800,83,33
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S10004: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S10: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S1101: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S1128: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S11: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S1228: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S1328: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S13: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S1401: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S1428: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S17: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S19: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S21: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S22: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S24: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S2: Whole Tumor Manual,28,12
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S3: Whole Tumor Manual,59,24
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S401: Whole Tumor Manual,35,16
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S4: Whole Tumor Manual,380,182
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S501: Whole Tumor Manual,4,4
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S528: Whole Tumor Manual,8,8
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S5: Whole Tumor Manual,142,89
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S601: Whole Tumor Manual,25,14
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S628: Whole Tumor Manual,115,53
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S6: Whole Tumor Manual,30,26
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S701: Whole Tumor Manual,23,10
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S728: Whole Tumor Manual,46,38
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S7: Whole Tumor Manual,7,6
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S801: Whole Tumor Manual,3,3
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S828: Whole Tumor Manual,9,9
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S8: Whole Tumor Manual,6,5
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S928: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI MASK: from S9: Whole Tumor Manual,3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S10004: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S10: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S1101: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S1128: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S11: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S1228: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S1328: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S13: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S1401: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S1428: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S17: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S19: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S21: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S22: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S24: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S2: bVals=0,100,600,800",28,12
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S3: bVals=0,100,600,800",59,24
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S401: bVals=0,100,600,800",35,16
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S4: bVals=0,100,600,800",380,182
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S501: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S528: bVals=0,100,600,800",8,8
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S5: bVals=0,100,600,800",142,89
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S601: bVals=0,100,600,800",25,14
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S628: bVals=0,100,600,800",114,53
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S628: bVals=0,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S6: bVals=0,100,600,800",30,26
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S701: bVals=0,100,600,800",23,10
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S728: bVals=0,100,600",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S728: bVals=0,100,600,800",43,35
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S728: bVals=0,100,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S7: bVals=0,100,600,800",7,6
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S801: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S828: bVals=0,100,600,800",9,9
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S8: bVals=0,100,600,800",6,5
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S928: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: DWI TRACE: from S9: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI_0/100/600/800,12,4
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI_Multi_bValue,68,18
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI_SSh,56,16
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI_SSh 6698 1,8,8
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI_SSh 6698 2,8,8
+diffusion_or_diffusion_derivative,ACRIN-6698: DWI_SSh 6698 90,25,9
+diffusion_or_diffusion_derivative,ACRIN-6698: MergedMSMB: AX DWI 100,230,74
+diffusion_or_diffusion_derivative,ACRIN-6698: MergedMSMB: AX DWI 600,2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S2: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S3: bVals=0,100,600,800",8,8
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S401: bVals=0,100,600,800",13,13
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S4: bVals=0,100,600,800",21,21
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S501: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S528: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S5: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S601: bVals=0,100,600,800",15,15
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S628: bVals=0,100,600,800",6,5
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S6: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: ADC: from S728: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S2: Whole Tumor Manual,3,3
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S3: Whole Tumor Manual,8,8
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S401: Whole Tumor Manual,13,13
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S4: Whole Tumor Manual,21,21
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S501: Whole Tumor Manual,4,4
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S528: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S5: Whole Tumor Manual,4,4
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S601: Whole Tumor Manual,15,15
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S628: Whole Tumor Manual,6,5
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S6: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT0: DWI MASK: from S728: Whole Tumor Manual,3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S2: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S3: bVals=0,100,600,800",8,8
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S401: bVals=0,100,600,800",13,13
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S4: bVals=0,100,600,800",21,21
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S501: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S528: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S5: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S601: bVals=0,100,600,800",15,15
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S628: bVals=0,100,600,800",6,5
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S6: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT0: DWI TRACE: from S728: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1001: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1004: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S10: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1101: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1201: bVals=0,100,600,800",14,14
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1228: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S12: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1328: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S13: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1428: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S1528: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S6: bVals=0,100,600,800",6,6
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S7: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S801: bVals=0,100,600,800",13,13
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S8: bVals=0,100,600,800",17,17
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S901: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: ADC: from S9: bVals=0,100,600,800",6,6
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1001: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1004: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S10: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1101: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1201: Whole Tumor Manual,14,14
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1228: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S12: Whole Tumor Manual,3,3
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1328: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S13: Whole Tumor Manual,1,1
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1428: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S1528: Whole Tumor Manual,4,4
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S6: Whole Tumor Manual,6,6
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S7: Whole Tumor Manual,4,4
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S801: Whole Tumor Manual,13,13
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S8: Whole Tumor Manual,17,17
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S901: Whole Tumor Manual,2,2
+diffusion_or_diffusion_derivative,ACRIN-6698: TrT1: DWI MASK: from S9: Whole Tumor Manual,6,6
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1001: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1004: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S10: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1101: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1201: bVals=0,100,600,800",14,14
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1228: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S12: bVals=0,100,600,800",3,3
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1328: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S13: bVals=0,100,600,800",1,1
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1428: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S1528: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S6: bVals=0,100,600,800",6,6
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S7: bVals=0,100,600,800",4,4
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S801: bVals=0,100,600,800",13,13
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S8: bVals=0,100,600,800",17,17
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S901: bVals=0,100,600,800",2,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: TrT1: DWI TRACE: from S9: bVals=0,100,600,800",6,6
+diffusion_or_diffusion_derivative,ACRIN-6698: ep2d_diff_ax_mat128_multiB,15,8
+diffusion_or_diffusion_derivative,ACRIN-6698: ep2d_diff_ax_mat192_multiB,49,17
+diffusion_or_diffusion_derivative,ACRIN-6698: ep2d_diff_tra_spair_TRACEW,2,1
+diffusion_or_diffusion_derivative,ACRIN-6698: ep2d_diff_tra_spair_TRACEW_DFC,6,2
+diffusion_or_diffusion_derivative,"ACRIN-6698: rept AX BILAT DWI b = 0,100,600,800",1,1
+localiser,ISPY2: #2 -3 Plane Scout,1,1
+localiser,ISPY2: #2-3 Plane Scout,2,2
+localiser,ISPY2: #2_ Plane Scout,1,1
+localiser,ISPY2: #2_3 Plane Scout,10,10
+localiser,ISPY2: #3_3 Plane Scout,4,4
+localiser,ISPY2: #4_3 Plane Scout,1,1
+localiser,ISPY2: 3 Plane Loc,1,1
+localiser,ISPY2: 3 Plane Scout,349,108
+localiser,ISPY2: 3 plane loc SSFSE,264,88
+localiser,ISPY2: LOCALIZER,474,73
+localiser,ISPY2: SURVEY,85,29
+localiser,ISPY2: SURVEY DC,11,4
+t1_or_dce_named,ISPY2: #2_multiPhase384/256_80-100sec._Dyn.,2,2
+t1_or_dce_named,ISPY2: (16588/6/1..108)+(16588/6/1..108),1,1
+t1_or_dce_named,ISPY2: (16588/6/109..216)+(16588/6/109..216),1,1
+t1_or_dce_named,ISPY2: (16588/6/217..324)+(16588/6/217..324),1,1
+t1_or_dce_named,ISPY2: (16588/6/325..432)+(16588/6/325..432),1,1
+t1_or_dce_named,ISPY2: (16588/6/433..540)+(16588/6/433..540),1,1
+t1_or_dce_named,ISPY2: (16588/6/541..648)+(16588/6/541..648),1,1
+t1_or_dce_named,ISPY2: (16588/6/649..756)+(16588/6/649..756),1,1
+t1_or_dce_named,ISPY2: (16588/6/757..864)+(16588/6/757..864),1,1
+t1_or_dce_named,ISPY2: 15ML OMNI T1 FS DYN SENSE 5,1,1
+t1_or_dce_named,ISPY2: 15ml omni T1 FS SENSE 5,1,1
+t1_or_dce_named,ISPY2: 3D T1 DYNAMIC POST  inject on 2,1,1
+t1_or_dce_named,ISPY2: 5ML GADAVIST Dynamics inject on 2,1,1
+t1_or_dce_named,ISPY2: 6ML GADAVIST T1 FS DYN,1,1
+t1_or_dce_named,ISPY2: ACRIN DYN,33,12
+t1_or_dce_named,ISPY2: AX DYN MP 326 2.4 62 NO DELAY,50,21
+t1_or_dce_named,ISPY2: AX DYN Vibrant MP,111,36
+t1_or_dce_named,ISPY2: Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ax Vibrant PRE/POST,222,75
+t1_or_dce_named,ISPY2: Ax dyn mp 326 2.4 62 NO DELAY,83,33
+t1_or_dce_named,ISPY2: DYN T1 FS,1,1
+t1_or_dce_named,ISPY2: DYNAMIC,2,2
+t1_or_dce_named,ISPY2: DYNAMIC T1 FS,5,4
+t1_or_dce_named,ISPY2: Dynamic,2,2
+t1_or_dce_named,ISPY2: Dynamics,2,2
+t1_or_dce_named,ISPY2: Dynamics inject on 2,16,7
+t1_or_dce_named,ISPY2: POST GAD DYNAMIC,1,1
+t1_or_dce_named,ISPY2: Ph1/AX DYN MP 326 2.4 62 NO DELAY,50,21
+t1_or_dce_named,ISPY2: Ph1/Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ph1/Ax dyn mp 326 2.4 62 NO DELAY,83,33
+t1_or_dce_named,ISPY2: Ph1/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: Ph2/AX DYN MP 326 2.4 62 NO DELAY,50,21
+t1_or_dce_named,ISPY2: Ph2/Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ph2/Ax dyn mp 326 2.4 62 NO DELAY,83,33
+t1_or_dce_named,ISPY2: Ph2/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: Ph3/AX DYN MP 326 2.4 62 NO DELAY,50,21
+t1_or_dce_named,ISPY2: Ph3/Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ph3/Ax dyn mp 326 2.4 62 NO DELAY,83,33
+t1_or_dce_named,ISPY2: Ph3/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: Ph4/AX DYN MP 326 2.4 62 NO DELAY,50,21
+t1_or_dce_named,ISPY2: Ph4/Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ph4/Ax dyn mp 326 2.4 62 NO DELAY,83,33
+t1_or_dce_named,ISPY2: Ph4/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: Ph5/AX DYN MP 326 2.4 62 NO DELAY,49,20
+t1_or_dce_named,ISPY2: Ph5/Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ph5/Ax dyn mp 326 2.4 62 NO DELAY,83,33
+t1_or_dce_named,ISPY2: Ph5/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: Ph6/Ax VIBRANT MPh +C,20,6
+t1_or_dce_named,ISPY2: Ph6/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: Ph7/multiPhase384/256_80-100sec._Dyn.,1,1
+t1_or_dce_named,ISPY2: T1 DYNAMIC SENSE 5,1,1
+t1_or_dce_named,ISPY2: T1 FS  SENSE 5,1,1
+t1_or_dce_named,ISPY2: T1 FS CHECK SENSE 5,2,2
+t1_or_dce_named,ISPY2: T1 FS DYN POST SENSE 5,1,1
+t1_or_dce_named,ISPY2: T1 FS DYN SENSE 5,8,7
+t1_or_dce_named,ISPY2: T1 FS DYNAMIC SENSE,1,1
+t1_or_dce_named,ISPY2: T1 FS DYNAMIC SENSE 5,2,2
+t1_or_dce_named,ISPY2: T1 FS POST SENSE 5,1,1
+t1_or_dce_named,ISPY2: T1 FS PRE SENSE 5,4,4
+t1_or_dce_named,ISPY2: T1 Multiphase 100sec,2,2
+t1_or_dce_named,ISPY2: T13DFL AX DYN +C NEW,323,15
+t1_or_dce_named,ISPY2: T1_FL3D_AX_dynVIEWS_1+6,378,22
+t1_or_dce_named,ISPY2: dyn eTHRIVE,1,1
+t1_or_dce_named,ISPY2: dyn eTHRIVE SENSE,55,18
+t1_or_dce_named,ISPY2: dynamic T1 FS,2,2
+t1_or_dce_named,ISPY2: multiPhase384/256_80-100sec._Dyn.,316,108
+t1_or_dce_named,ISPY2: t1_fl3d_tra_SPAIR_POST,419,20
+t1_or_dce_named,ISPY2: t1_fl3d_tra_SPAIR_PRE,59,20
+t1_or_dce_named,ISPY2: t1_fl3d_tra_vibe spair post,56,2
+t1_or_dce_named,ISPY2: t1_fl3d_tra_vibe spair post delay,1,1
+t1_or_dce_named,ISPY2: t1_fl3d_tra_vibe spair pre,8,2
+t2_or_fluid_sensitive,ISPY2: #2_T2fseidealarc_BP,7,7
+t2_or_fluid_sensitive,ISPY2: AX BILAT STIR,123,36
+t2_or_fluid_sensitive,ISPY2: AX T2 FSE BILATERAL PRE,86,33
+t2_or_fluid_sensitive,ISPY2: Ax T2 FSE BILATERAL PRE,59,20
+t2_or_fluid_sensitive,ISPY2: Ax T2 FSE FS,273,75
+t2_or_fluid_sensitive,ISPY2: Ax T2 STIR ASSET,20,6
+t2_or_fluid_sensitive,ISPY2: COR STIR,9,9
+t2_or_fluid_sensitive,ISPY2: COR T2 STIR ASSET,48,18
+t2_or_fluid_sensitive,ISPY2: FAT: T2FSE+ ideal + ASSET(1.25),1,1
+t2_or_fluid_sensitive,ISPY2: FAT: product:(IDEAL) T2FSE+ASSET no NP,2,2
+t2_or_fluid_sensitive,ISPY2: FAT:(IDEAL) T2FSE+ASSET no NP,26,22
+t2_or_fluid_sensitive,ISPY2: FAT:product:(IDEAL) T2FSE+ASSET no NP,64,30
+t2_or_fluid_sensitive,ISPY2: FSE IR T2alternate,42,37
+t2_or_fluid_sensitive,ISPY2: Fat:#2_T2fseidealarc_BP,6,6
+t2_or_fluid_sensitive,ISPY2: Fat:T2fseidealarc_BP,183,73
+t2_or_fluid_sensitive,ISPY2: Fieldmap(Hz):#2_T2fseidealarc_BP,2,2
+t2_or_fluid_sensitive,ISPY2: Fieldmap(Hz):T2fseidealarc_BP,148,68
+t2_or_fluid_sensitive,ISPY2: IP:#2_T2fseidealarc_BP,6,6
+t2_or_fluid_sensitive,ISPY2: IP:T2fseidealarc_BP,182,73
+t2_or_fluid_sensitive,ISPY2: InPhase: T2FSE+ ideal + ASSET(1.25),1,1
+t2_or_fluid_sensitive,ISPY2: InPhase: product:(IDEAL) T2FSE+ASSET no NP,2,2
+t2_or_fluid_sensitive,ISPY2: InPhase:(IDEAL) T2FSE+ASSET no NP,26,22
+t2_or_fluid_sensitive,ISPY2: InPhase:product:(IDEAL) T2FSE+ASSET no NP,65,31
+t2_or_fluid_sensitive,ISPY2: OP:#2_T2fseidealarc_BP,6,6
+t2_or_fluid_sensitive,ISPY2: OP:T2fseidealarc_BP,183,73
+t2_or_fluid_sensitive,ISPY2: OutPhase: T2FSE+ ideal + ASSET(1.25),1,1
+t2_or_fluid_sensitive,ISPY2: Sag T2 FSE UNSUPPRESED,1,1
+t2_or_fluid_sensitive,ISPY2: Standard T2FSE,34,30
+t2_or_fluid_sensitive,ISPY2: T2 AXIAL,37,14
+t2_or_fluid_sensitive,ISPY2: T2 AXIAL (Grappa),25,10
+t2_or_fluid_sensitive,ISPY2: T2 TIRM AX,113,37
+t2_or_fluid_sensitive,ISPY2: T2W SPAIR DC,58,16
+t2_or_fluid_sensitive,ISPY2: T2W_SPAIR,69,18
+t2_or_fluid_sensitive,ISPY2: T2W_SPAIR ACRIN,35,12
+t2_or_fluid_sensitive,ISPY2: T2W_SPAIR DC,8,4
+t2_or_fluid_sensitive,ISPY2: T2fseidealarc_BP,203,76
+t2_or_fluid_sensitive,ISPY2: WATER: T2FSE+ ideal + ASSET(1.25),1,1
+t2_or_fluid_sensitive,ISPY2: WATER: product:(IDEAL) T2FSE+ASSET no NP,2,2
+t2_or_fluid_sensitive,ISPY2: WATER:#2_T2fseidealarc_BP,7,7
+t2_or_fluid_sensitive,ISPY2: WATER:(IDEAL) T2FSE+ASSET no NP,26,22
+t2_or_fluid_sensitive,ISPY2: WATER:T2fseidealarc_BP,203,76
+t2_or_fluid_sensitive,ISPY2: WATER:product:(IDEAL) T2FSE+ASSET no NP,65,31
+t2_or_fluid_sensitive,ISPY2: Water:#2_T2fseidealarc_BP,6,6
+t2_or_fluid_sensitive,ISPY2: Water:T2fseidealarc_BP,183,73
+t2_or_fluid_sensitive,ISPY2: sT2W_SPAIR,4,2
+t2_or_fluid_sensitive,ISPY2: t2_sag_BILAT,1,1
+t2_or_fluid_sensitive,ISPY2: t2_tse_tra_,10,2

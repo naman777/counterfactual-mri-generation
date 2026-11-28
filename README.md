@@ -5,12 +5,25 @@ orientation shortcuts and failures of anatomy preservation. This is a local
 research prototype; reliable anatomy-preserving manufacturer conversion and
 clinical utility have not been established.
 
-Start with the [current IEEE master](../research-paper-v11-evaluation/paper_v11_ieee.pdf)
-and its [revision notes](../research-paper-v11-evaluation/README.md).
+## Paper
+
+The current paper is [paper/paper.pdf](paper/paper.pdf), built from
+[paper/paper.tex](paper/paper.tex) with `tectonic paper.tex`. Every number in it
+comes from `paper/evidence/results.tex`, and
+[paper/CLAIMS_AND_REPLAY.md](paper/CLAIMS_AND_REPLAY.md) maps each claim to its
+result file under `reports/`. [paper/REFERENCE_AUDIT.md](paper/REFERENCE_AUDIT.md)
+records the reference checks. The paper is under coauthor and supervisor review
+and has not been submitted.
+
+Result files cited by the paper are under `reports/v21_*` to `reports/v29_*`,
+`reports/v2_quickwins/` and `reports/v4_heldout_judge/` (text summaries only; saved
+image arrays are not included). The held-out ResNet-18 assessor used in the paper is
+`reports/v4_heldout_judge/b2_local_20261016_01/training/orientation_robust_seed0/judge_heldout_resnet18_seed0.pt`.
+The Duke Breast Cancer MRI images are not included; obtain them from The Cancer
+Imaging Archive (https://doi.org/10.7937/TCIA.e3sv-re93) under its terms of use.
+
 The [reproducibility guide](REPRODUCIBILITY.md) identifies the actual data splits,
-frozen models, result sources, commands and environment limits. The
-[supervisor review pack](../research-paper-v11-evaluation/SUPERVISOR_REVIEW.md)
-lists the remaining author decisions. Nothing has been submitted or released.
+frozen models, result sources, commands and environment limits.
 
 ## Run the local demo
 

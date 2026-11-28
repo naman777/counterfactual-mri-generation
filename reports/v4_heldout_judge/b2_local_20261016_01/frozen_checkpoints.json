@@ -1,0 +1,44 @@
+[
+  {
+    "family": "orientation_robust",
+    "seed": 0,
+    "checkpoint": "training/orientation_robust_seed0/judge_heldout_resnet18_seed0.pt",
+    "training_json": "training/orientation_robust_seed0/train.json",
+    "sha256": "a7542c07b05f903f6d1346257c86cea2f833b49e6433188b4c37f9404b8d15c5"
+  },
+  {
+    "family": "orientation_robust",
+    "seed": 1,
+    "checkpoint": "training/orientation_robust_seed1/judge_heldout_resnet18_seed1.pt",
+    "training_json": "training/orientation_robust_seed1/train.json",
+    "sha256": "ad88d809012ecad662872b8dbb6a1087f8347444df521cc98d641ef5b7a11cb7"
+  },
+  {
+    "family": "orientation_robust",
+    "seed": 2,
+    "checkpoint": "training/orientation_robust_seed2/judge_heldout_resnet18_seed2.pt",
+    "training_json": "training/orientation_robust_seed2/train.json",
+    "sha256": "6d7f0de931a2d3906471d389f8902b82fb67f3f4586503aacc379114bf55325c"
+  },
+  {
+    "family": "legacy_comparison",
+    "seed": 0,
+    "checkpoint": "training/legacy_comparison_seed0/judge_heldout_resnet18_seed0.pt",
+    "training_json": "training/legacy_comparison_seed0/train.json",
+    "sha256": "1c28f1a1cf6b94b050b8b6d536e5c4905ee720e159cf5388f81b96a147f89386"
+  },
+  {
+    "family": "legacy_comparison",
+    "seed": 1,
+    "checkpoint": "training/legacy_comparison_seed1/judge_heldout_resnet18_seed1.pt",
+    "training_json": "training/legacy_comparison_seed1/train.json",
+    "sha256": "d58302a8171d347ecf0f312332d39350c182b7d7e30256950636f187c3e7f3c7"
+  },
+  {
+    "family": "legacy_comparison",
+    "seed": 2,
+    "checkpoint": "training/legacy_comparison_seed2/judge_heldout_resnet18_seed2.pt",
+    "training_json": "training/legacy_comparison_seed2/train.json",
+    "sha256": "e2f3125bd0e30d39af5ecd948ca56b7d2e388863d1f4bffafc6249f00848bc88"
+  }
+]

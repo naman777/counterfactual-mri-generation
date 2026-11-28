@@ -1,0 +1,9 @@
+{
+  "reviewed_utc": "2026-10-16T12:57:51.402551+00:00",
+  "image": "reports\\v4_heldout_judge\\preprocess_preflight_20261016_01\\preprocessing_qc.png",
+  "image_sha256": "930600d6495fe8c1ea99c63c55faab673996a5573236748a369a94ea5c4f03e0",
+  "reviewed_examples": 8,
+  "observation": "All eight displayed arrays show nonblank breast MRI slices without an obvious decode or intensity-range failure. Display orientation differs between the sampled vendors; a separate DICOM-header audit follows.",
+  "scope": "Technical visual QA only; not an assessment of pathology, segmentation alignment, clinical quality or judge validity.",
+  "orientation_followup": "reports/v4_heldout_judge/orientation_20261016_01/"
+}

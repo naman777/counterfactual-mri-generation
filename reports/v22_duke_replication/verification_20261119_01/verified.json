@@ -1,0 +1,77 @@
+{
+  "run": "replication_20261118_02",
+  "protocol_sha256": "91f4ef155c5b3ad9382c4cd1c635a360ccaf34746f0247eb4dcd756a5ce7cb63",
+  "fresh_real_prediction_rows": 15600,
+  "epochs": {
+    "10": {
+      "prediction_rows": 23400,
+      "control_pairs": 19500,
+      "generation_retry_events": 0,
+      "max_primary_probability_error": 2.9776000998182894e-08,
+      "arm_count": 6,
+      "primary": {
+        "slices": 300,
+        "patients": 60,
+        "estimate": 0.72,
+        "lo95": 0.65,
+        "hi95": 0.7866666666666667,
+        "original_predictor": {
+          "slices": 300,
+          "patients": 60,
+          "estimate": 0.95,
+          "lo95": 0.9233333333333333,
+          "hi95": 0.9766666666666666
+        },
+        "heldout_orientation_robust_seed0": {
+          "slices": 300,
+          "patients": 60,
+          "estimate": 0.22999999999999998,
+          "lo95": 0.16666666666666669,
+          "hi95": 0.2966666666666667
+        },
+        "agreement_counts": {
+          "both_hit": 68,
+          "original_only": 217,
+          "heldout_only": 1,
+          "neither": 14
+        },
+        "slice_weighted_difference": 0.72
+      }
+    },
+    "110": {
+      "prediction_rows": 23400,
+      "control_pairs": 19500,
+      "generation_retry_events": 0,
+      "max_primary_probability_error": 2.9776000998182894e-08,
+      "arm_count": 6,
+      "primary": {
+        "slices": 300,
+        "patients": 60,
+        "estimate": 0.43666666666666665,
+        "lo95": 0.36666666666666664,
+        "hi95": 0.5066666666666666,
+        "original_predictor": {
+          "slices": 300,
+          "patients": 60,
+          "estimate": 0.9933333333333334,
+          "lo95": 0.9833333333333333,
+          "hi95": 1.0
+        },
+        "heldout_orientation_robust_seed0": {
+          "slices": 300,
+          "patients": 60,
+          "estimate": 0.5566666666666666,
+          "lo95": 0.48666666666666664,
+          "hi95": 0.6266666666666667
+        },
+        "agreement_counts": {
+          "both_hit": 167,
+          "original_only": 131,
+          "heldout_only": 0,
+          "neither": 2
+        },
+        "slice_weighted_difference": 0.43666666666666665
+      }
+    }
+  }
+}
