@@ -1,0 +1,149 @@
+{
+ "created": "2026-11-28 19:42",
+ "split": "Duke test split (16 patients, 934 slices)",
+ "embedding": "held-out judge 0 ResNet-18 penultimate layer, L2-normalised",
+ "k": 10,
+ "scanner_purity": {
+  "same_manufacturer": {
+   "top10": {
+    "mean": 0.9694,
+    "ci95": [
+     0.9482,
+     0.9886
+    ]
+   },
+   "pool_base_rate": {
+    "mean": 0.5012,
+    "ci95": [
+     0.4346,
+     0.5668
+    ]
+   }
+  },
+  "same_field_strength": {
+   "top10": {
+    "mean": 0.9693,
+    "ci95": [
+     0.9215,
+     0.9967
+    ]
+   },
+   "pool_base_rate": {
+    "mean": 0.469,
+    "ci95": [
+     0.4473,
+     0.4914
+    ]
+   }
+  },
+  "same_scanner": {
+   "top10": {
+    "mean": 0.9517,
+    "ci95": [
+     0.9025,
+     0.9854
+    ]
+   },
+   "pool_base_rate": {
+    "mean": 0.2492,
+    "ci95": [
+     0.1922,
+     0.3092
+    ]
+   }
+  }
+ },
+ "anatomy": {
+  "n_queries": 64,
+  "queries_per_patient": 4,
+  "harmonise": "manufacturer edit, t=300, w=5, seed 42, EchoTime fixed",
+  "mean_abs_diff": {
+   "same_mfg_original": {
+    "rel_pos": {
+     "mean": 0.2365,
+     "ci95": [
+      0.207,
+      0.2716
+     ]
+    },
+    "fg": {
+     "mean": 0.0532,
+     "ci95": [
+      0.0429,
+      0.0643
+     ]
+    }
+   },
+   "other_mfg_original": {
+    "rel_pos": {
+     "mean": 0.4063,
+     "ci95": [
+      0.3501,
+      0.4654
+     ]
+    },
+    "fg": {
+     "mean": 0.0695,
+     "ci95": [
+      0.058,
+      0.0819
+     ]
+    }
+   },
+   "other_mfg_harmonised": {
+    "rel_pos": {
+     "mean": 0.3612,
+     "ci95": [
+      0.3196,
+      0.4042
+     ]
+    },
+    "fg": {
+     "mean": 0.0643,
+     "ci95": [
+      0.0541,
+      0.0759
+     ]
+    }
+   },
+   "other_mfg_random": {
+    "rel_pos": {
+     "mean": 0.3162,
+     "ci95": [
+      0.298,
+      0.3335
+     ]
+    },
+    "fg": {
+     "mean": 0.0839,
+     "ci95": [
+      0.0734,
+      0.0961
+     ]
+    }
+   }
+  },
+  "harmonised_minus_original_other_mfg": {
+   "rel_pos": {
+    "mean": -0.0451,
+    "ci95": [
+     -0.0963,
+     -0.0026
+    ]
+   },
+   "fg": {
+    "mean": -0.0052,
+    "ci95": [
+     -0.0125,
+     0.0017
+    ]
+   }
+  },
+  "harmonised_queries_confirmed_by_judges": {
+   "mean_judges": 0.609,
+   "share_at_least_2_of_3": 0.156
+  }
+ },
+ "bootstrap": "patient-clustered, 10,000 resamples, 95% percentile interval",
+ "runtime_s": 513.5
+}

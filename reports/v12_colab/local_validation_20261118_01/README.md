@@ -1,0 +1,1 @@
+Producer: scripts.v12_colab.validate_package. inputs.json: package hashes; checks.json: notebook syntax, isolated import and modified-source rejection; synthetic/: actual local batch-five disposable updates; execution.log: full subprocess output; complete.json: check outcome. This is not the Colab T4/batch-32 result or training readiness.

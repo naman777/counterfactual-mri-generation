@@ -1,0 +1,13 @@
+family,seed,axis,a,b,n,hit_a,hit_b,n_a_only,n_b_only,p_mcnemar,median_gain_diff,p_wilcoxon,patients_a_better,patients_b_better,p_sign_patient
+legacy_comparison,0,field_strength,diffusion_epoch110_selected,old_fs_t100_w5_epoch10,100,0.39,0.06,33,0,2.3283064365386963e-10,0.02838955437395,5.112831740936498e-18,10,0,0.001953125
+legacy_comparison,0,manufacturer,diffusion_epoch110_selected,old_mfg_t300_w5_epoch10,100,0.0,0.08,0,8,0.0078125,-0.00220459476585,1.6412062569258175e-17,0,7,0.015625
+legacy_comparison,1,field_strength,diffusion_epoch110_selected,old_fs_t100_w5_epoch10,100,0.3,0.07,23,0,2.384185791015625e-07,0.02463601488,2.926041629852011e-16,7,0,0.015625
+legacy_comparison,1,manufacturer,diffusion_epoch110_selected,old_mfg_t300_w5_epoch10,100,0.01,0.06,1,6,0.125,-0.0019112685358000001,2.917295855137348e-15,0,4,0.125
+legacy_comparison,2,field_strength,diffusion_epoch110_selected,old_fs_t100_w5_epoch10,100,0.3,0.03,27,0,1.4901161193847656e-08,0.037102174727500006,8.74112997534717e-17,8,0,0.0078125
+legacy_comparison,2,manufacturer,diffusion_epoch110_selected,old_mfg_t300_w5_epoch10,100,0.0,0.1,0,10,0.001953125,-0.006836862498000001,2.0802135592284143e-17,0,6,0.03125
+orientation_robust,0,field_strength,diffusion_epoch110_selected,old_fs_t100_w5_epoch10,100,0.5,0.09,41,0,9.094947017729282e-13,0.219313525215,2.2069547466224186e-17,12,0,0.00048828125
+orientation_robust,0,manufacturer,diffusion_epoch110_selected,old_mfg_t300_w5_epoch10,100,0.11,0.53,2,44,3.0752289603697136e-11,-0.11504110469999997,8.150968582112724e-13,0,14,0.0001220703125
+orientation_robust,1,field_strength,diffusion_epoch110_selected,old_fs_t100_w5_epoch10,100,0.34,0.08,26,0,2.9802322387695312e-08,0.094394981115,9.044445868078013e-18,10,0,0.001953125
+orientation_robust,1,manufacturer,diffusion_epoch110_selected,old_mfg_t300_w5_epoch10,100,0.11,0.59,3,51,2.9187763317395365e-12,-0.490978813275,1.1127180638567001e-13,0,15,6.103515625e-05
+orientation_robust,2,field_strength,diffusion_epoch110_selected,old_fs_t100_w5_epoch10,100,0.36,0.08,28,0,7.450580596923828e-09,0.1088462804411,3.8965598450959084e-18,10,0,0.001953125
+orientation_robust,2,manufacturer,diffusion_epoch110_selected,old_mfg_t300_w5_epoch10,100,0.04,0.44,2,42,1.1266365618212149e-10,-0.1846145441502,7.525779627405302e-14,0,14,0.0001220703125

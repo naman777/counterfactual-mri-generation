@@ -1,0 +1,13 @@
+{
+  "idc_version": "v23",
+  "collections": [
+    "acrin_contralateral_breast_mr",
+    "tcga_brca"
+  ],
+  "candidate_series": 716,
+  "headers_read": 716,
+  "header_errors": 0,
+  "eligible_series": 121,
+  "eligible_patients": 115,
+  "criteria": "axial within 15 deg; ScanningSequence SE without GR; MRAcquisitionType 2D; no fat-suppression evidence; GE or Siemens; pre-contrast by series name"
+}

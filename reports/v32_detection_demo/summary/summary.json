@@ -1,0 +1,270 @@
+{
+  "threshold": 0.8572670221328735,
+  "bootstrap": "10000 patient-clustered resamples",
+  "reference_test_3.0T": {
+    "slices": 438,
+    "tumour_slices": 73,
+    "patients": 9,
+    "sensitivity": {
+      "value": 0.4795,
+      "ci95": [
+        0.2,
+        0.9265
+      ]
+    },
+    "specificity": {
+      "value": 0.6548,
+      "ci95": [
+        0.5205,
+        0.7807
+      ]
+    },
+    "auc": {
+      "value": 0.6835,
+      "ci95": [
+        0.5208,
+        0.882
+      ]
+    }
+  },
+  "all_1.5T": {
+    "slices": 551,
+    "tumour_slices": 93,
+    "patients": 9,
+    "arms": {
+      "original": {
+        "sensitivity": {
+          "value": 0.4731,
+          "ci95": [
+            0.1889,
+            0.7143
+          ]
+        },
+        "specificity": {
+          "value": 0.8712,
+          "ci95": [
+            0.7672,
+            0.9583
+          ]
+        },
+        "auc": {
+          "value": 0.8459,
+          "ci95": [
+            0.7301,
+            0.9194
+          ]
+        }
+      },
+      "histmatch": {
+        "sensitivity": {
+          "value": 0.6559,
+          "ci95": [
+            0.3372,
+            0.8618
+          ]
+        },
+        "specificity": {
+          "value": 0.7096,
+          "ci95": [
+            0.5717,
+            0.8403
+          ]
+        },
+        "auc": {
+          "value": 0.787,
+          "ci95": [
+            0.665,
+            0.88
+          ]
+        },
+        "changes_vs_original": {
+          "missed_to_found": 22,
+          "found_to_missed": 5,
+          "new_false_alarms": 82,
+          "false_alarms_removed": 8
+        },
+        "median_ssim": 0.8662
+      },
+      "replay": {
+        "sensitivity": {
+          "value": 0.4624,
+          "ci95": [
+            0.1364,
+            0.7193
+          ]
+        },
+        "specificity": {
+          "value": 0.8996,
+          "ci95": [
+            0.8133,
+            0.9671
+          ]
+        },
+        "auc": {
+          "value": 0.8411,
+          "ci95": [
+            0.7047,
+            0.9189
+          ]
+        },
+        "changes_vs_original": {
+          "missed_to_found": 3,
+          "found_to_missed": 4,
+          "new_false_alarms": 10,
+          "false_alarms_removed": 23
+        },
+        "median_ssim": 0.7907
+      },
+      "target": {
+        "sensitivity": {
+          "value": 0.5161,
+          "ci95": [
+            0.2,
+            0.8696
+          ]
+        },
+        "specificity": {
+          "value": 0.6703,
+          "ci95": [
+            0.5561,
+            0.7764
+          ]
+        },
+        "auc": {
+          "value": 0.707,
+          "ci95": [
+            0.5009,
+            0.8781
+          ]
+        },
+        "changes_vs_original": {
+          "missed_to_found": 17,
+          "found_to_missed": 13,
+          "new_false_alarms": 102,
+          "false_alarms_removed": 10
+        },
+        "median_ssim": 0.6736
+      }
+    }
+  },
+  "siemens_1.5T": {
+    "slices": 326,
+    "tumour_slices": 45,
+    "patients": 5,
+    "arms": {
+      "original": {
+        "sensitivity": {
+          "value": 0.5778,
+          "ci95": [
+            0.1429,
+            0.8909
+          ]
+        },
+        "specificity": {
+          "value": 0.8897,
+          "ci95": [
+            0.792,
+            0.9679
+          ]
+        },
+        "auc": {
+          "value": 0.8777,
+          "ci95": [
+            0.6214,
+            0.958
+          ]
+        }
+      },
+      "histmatch": {
+        "sensitivity": {
+          "value": 0.5333,
+          "ci95": [
+            0.0714,
+            0.8909
+          ]
+        },
+        "specificity": {
+          "value": 0.7829,
+          "ci95": [
+            0.6471,
+            0.8966
+          ]
+        },
+        "auc": {
+          "value": 0.8138,
+          "ci95": [
+            0.5654,
+            0.9263
+          ]
+        },
+        "changes_vs_original": {
+          "missed_to_found": 2,
+          "found_to_missed": 4,
+          "new_false_alarms": 30,
+          "false_alarms_removed": 0
+        },
+        "median_ssim": 0.8939
+      },
+      "replay": {
+        "sensitivity": {
+          "value": 0.4889,
+          "ci95": [
+            0.0357,
+            0.8793
+          ]
+        },
+        "specificity": {
+          "value": 0.879,
+          "ci95": [
+            0.7442,
+            0.9808
+          ]
+        },
+        "auc": {
+          "value": 0.8515,
+          "ci95": [
+            0.5878,
+            0.9557
+          ]
+        },
+        "changes_vs_original": {
+          "missed_to_found": 0,
+          "found_to_missed": 4,
+          "new_false_alarms": 8,
+          "false_alarms_removed": 5
+        },
+        "median_ssim": 0.7815
+      },
+      "target": {
+        "sensitivity": {
+          "value": 0.9333,
+          "ci95": [
+            0.6667,
+            1.0
+          ]
+        },
+        "specificity": {
+          "value": 0.5979,
+          "ci95": [
+            0.4259,
+            0.6957
+          ]
+        },
+        "auc": {
+          "value": 0.8843,
+          "ci95": [
+            0.6851,
+            0.9612
+          ]
+        },
+        "changes_vs_original": {
+          "missed_to_found": 16,
+          "found_to_missed": 0,
+          "new_false_alarms": 82,
+          "false_alarms_removed": 0
+        },
+        "median_ssim": 0.6848
+      }
+    }
+  }
+}
